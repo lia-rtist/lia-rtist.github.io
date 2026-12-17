@@ -5,7 +5,31 @@
   const cfg = window.LIA_CONFIG || {};
   const dict = window.LIA_I18N || {};
 
-  // 1. Trilingual Language Engine (?lang=en|de|es + localStorage)
+  // Prevent hyphenated words (e.g. K-Pop, J-Pop, high-energy) from splitting across lines
+  function setNoBreakText(el, str) {
+    const text = String(str);
+    const parts = text.split(/([A-Za-zÀ-ÿ0-9]+(?:-[A-Za-zÀ-ÿ0-9]+)+)/g);
+    if (parts.length === 1) {
+      el.textContent = text;
+      return;
+    }
+    el.textContent = "";
+    const wrap = document.createElement("span");
+    parts.forEach((part, idx) => {
+      if (!part) return;
+      if (idx % 2 === 1) {
+        const span = document.createElement("span");
+        span.className = "nb";
+        span.textContent = part;
+        wrap.appendChild(span);
+      } else {
+        wrap.appendChild(document.createTextNode(part));
+      }
+    });
+    el.appendChild(wrap);
+  }
+
+  // 1. Bilingual Language Engine (?lang=en|es + localStorage)
   function detectLang() {
     const param = new URLSearchParams(window.location.search).get("lang");
     if (param && dict[param.toLowerCase()]) return param.toLowerCase();
@@ -27,7 +51,7 @@
     const strings = dict[lang];
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const key = el.getAttribute("data-i18n");
-      if (strings[key] !== undefined) el.textContent = strings[key];
+      if (strings[key] !== undefined) setNoBreakText(el, strings[key]);
     });
 
     document.querySelectorAll(".lang-btn").forEach(btn => {
@@ -117,8 +141,8 @@
     if (!descEl || !tracksEl) return;
     const strings = dict[currentLang] || dict.en;
     const keys = SETLIST_KEYS[activeSetlist] || SETLIST_KEYS.anisong;
-    descEl.textContent = strings[keys.desc] || "";
-    tracksEl.textContent = strings[keys.tracks] || "";
+    setNoBreakText(descEl, strings[keys.desc] || "");
+    setNoBreakText(tracksEl, strings[keys.tracks] || "");
   }
 
   document.querySelectorAll(".setlist-tab").forEach(tab => {
