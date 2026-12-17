@@ -1,0 +1,210 @@
+/**
+ * Lía (@lia_rtist) — Interactive Trilingual App, Setlist Tabs, YouTube Embeds & Ambient Starfield
+ */
+(function () {
+  const cfg = window.LIA_CONFIG || {};
+  const dict = window.LIA_I18N || {};
+
+  // 1. Trilingual Language Engine (?lang=en|de|es + localStorage)
+  function detectLang() {
+    const param = new URLSearchParams(window.location.search).get("lang");
+    if (param && dict[param.toLowerCase()]) return param.toLowerCase();
+    const saved = localStorage.getItem("lia_site_lang");
+    if (saved && dict[saved]) return saved;
+    const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+    if (dict[nav]) return nav;
+    return "en";
+  }
+
+  let currentLang = detectLang();
+
+  function applyLanguage(lang) {
+    if (!dict[lang]) lang = "en";
+    currentLang = lang;
+    localStorage.setItem("lia_site_lang", lang);
+    document.documentElement.lang = lang;
+
+    const strings = dict[lang];
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (strings[key] !== undefined) el.textContent = strings[key];
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.lang === lang);
+    });
+
+    // Update active setlist panel text
+    renderActiveSetlist();
+    // Update video cards if present
+    renderVideos();
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      applyLanguage(btn.dataset.lang);
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", btn.dataset.lang);
+      window.history.replaceState({}, "", url.toString());
+    });
+  });
+
+  // 2. Wire Dynamic Links & Email from site-config.js
+  function wireLinks() {
+    if (!cfg.socials) return;
+    const map = {
+      "link-youtube": cfg.socials.youtube,
+      "link-instagram": cfg.socials.instagram,
+      "link-x": cfg.socials.x,
+      "link-tiktok": cfg.socials.tiktok,
+      "link-covers": cfg.socials.coversPlaylist,
+      "link-stages": cfg.socials.liveStagesPlaylist,
+      "link-fancams": cfg.socials.fancamsLink,
+      "link-mailto": `mailto:${cfg.bookingEmail}?subject=Booking%20Inquiry%20%E2%80%94%20L%C3%ADa%20(@lia_rtist)`
+    };
+    Object.entries(map).forEach(([attr, href]) => {
+      document.querySelectorAll(`[data-href="${attr}"]`).forEach(a => {
+        if (href) a.setAttribute("href", href);
+      });
+    });
+
+    const copyBtn = document.getElementById("btn-copy-email");
+    const toast = document.getElementById("copy-toast");
+    if (copyBtn && cfg.bookingEmail) {
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(cfg.bookingEmail);
+          if (toast) toast.textContent = `${dict[currentLang].bookCopied} (${cfg.bookingEmail})`;
+        } catch {
+          if (toast) toast.textContent = cfg.bookingEmail;
+        }
+        setTimeout(() => { if (toast) toast.textContent = ""; }, 3500);
+      });
+    }
+  }
+
+  // 3. Graceful Local Photo Loader (shows branded placeholder if photo file isn't added yet)
+  function initPhotos() {
+    document.querySelectorAll("img[data-photo-key]").forEach(img => {
+      const key = img.getAttribute("data-photo-key");
+      const src = cfg.photos && cfg.photos[key];
+      const frame = img.closest(".photo-frame, .biolink-hero");
+      if (!src) { img.style.display = "none"; return; }
+      img.addEventListener("load", () => {
+        if (frame) frame.classList.add("has-photo");
+        img.style.display = "block";
+      });
+      img.addEventListener("error", () => {
+        img.style.display = "none";
+        if (frame) frame.classList.remove("has-photo");
+      });
+      img.src = src;
+    });
+  }
+
+  // 4. Interactive Setlist Tabs
+  let activeSetlist = "anisong";
+  const SETLIST_KEYS = {
+    anisong: { desc: "setAnisongDesc", tracks: "setAnisongTracks" },
+    ballads: { desc: "setBalladsDesc", tracks: "setBalladsTracks" },
+    jpop:    { desc: "setJpopDesc",    tracks: "setJpopTracks" },
+    kpop:    { desc: "setKpopDesc",    tracks: "setKpopTracks" }
+  };
+
+  function renderActiveSetlist() {
+    const descEl = document.getElementById("setlist-desc");
+    const tracksEl = document.getElementById("setlist-tracks");
+    if (!descEl || !tracksEl) return;
+    const strings = dict[currentLang] || dict.en;
+    const keys = SETLIST_KEYS[activeSetlist] || SETLIST_KEYS.anisong;
+    descEl.textContent = strings[keys.desc] || "";
+    tracksEl.textContent = strings[keys.tracks] || "";
+  }
+
+  document.querySelectorAll(".setlist-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      activeSetlist = tab.dataset.set;
+      document.querySelectorAll(".setlist-tab").forEach(t => t.classList.toggle("active", t === tab));
+      renderActiveSetlist();
+    });
+  });
+
+  // 5. Featured Performance Video Cards (auto-embeds YouTube when ID is provided in site-config.js)
+  function renderVideos() {
+    const grid = document.getElementById("video-pair");
+    if (!grid || !cfg.videos) return;
+    const strings = dict[currentLang] || dict.en;
+    grid.innerHTML = cfg.videos.map(v => {
+      const title = strings[v.titleKey] || "Live Performance";
+      const tag = strings[v.tagKey] || "@LIA_RTIST";
+      const cta = strings.vidWatchCta || "Watch on YouTube ↗";
+      if (v.youtubeId && v.youtubeId.trim()) {
+        const id = v.youtubeId.trim();
+        return `<div class="video-card">
+          <div class="video-embed-box">
+            <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-meta">
+            <div class="video-tag">${tag}</div>
+            <h4 class="video-title">${title}</h4>
+          </div>
+        </div>`;
+      }
+      return `<a class="video-card" href="${v.fallbackUrl || 'https://youtube.com/@lia_rtist'}" target="_blank" rel="noopener">
+        <div class="video-embed-box">
+          <div class="play-orb">▶</div>
+          <span style="font-size:12.5px;font-weight:700;color:#79E5CB;">${cta}</span>
+        </div>
+        <div class="video-meta">
+          <div class="video-tag">${tag}</div>
+          <h4 class="video-title">${title}</h4>
+        </div>
+      </a>`;
+    }).join("");
+  }
+
+  // 6. Subtle Pearl Aqua Ambient Starfield
+  function initStarfield() {
+    const canvas = document.getElementById("starfield-canvas");
+    if (!canvas) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0;
+    const stars = Array.from({ length: 42 }, (_, i) => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 1.2 + (i % 4) * 0.7,
+      speed: 0.00018 + (i % 5) * 0.00006,
+      phase: i * 0.9,
+      aqua: i % 2 === 0
+    }));
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function loop(ts) {
+      const t = ts * 0.001;
+      ctx.clearRect(0, 0, w, h);
+      for (const s of stars) {
+        s.y -= s.speed;
+        if (s.y < -0.02) s.y = 1.02;
+        const alpha = 0.22 + 0.5 * (0.5 + 0.5 * Math.sin(t * 1.8 + s.phase));
+        ctx.fillStyle = s.aqua ? `rgba(121,229,203,${alpha})` : `rgba(125,211,252,${alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  wireLinks();
+  initPhotos();
+  applyLanguage(currentLang);
+  initStarfield();
+})();

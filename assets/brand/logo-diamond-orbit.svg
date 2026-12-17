@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="240 160 700 400" width="700" height="400">
+  <defs>
+    <radialGradient id="bgDark_t1_transparent" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#0C203D"/>
+      <stop offset="100%" stop-color="#071426"/>
+    </radialGradient>
+    <linearGradient id="letterPearl_t1_transparent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F1FDFA"/>
+      <stop offset="100%" stop-color="#D8F7F1"/>
+    </linearGradient>
+    <linearGradient id="letterLight_t1_transparent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071426"/>
+      <stop offset="100%" stop-color="#113468"/>
+    </linearGradient>
+    <linearGradient id="orbitDark_t1_transparent" x1="0%" y1="85%" x2="100%" y2="15%">
+      <stop offset="0%" stop-color="#79E5CB" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#7DD3FC" stop-opacity="0.88"/>
+      <stop offset="70%" stop-color="#79E5CB" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#2196F3" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="orbitLight_t1_transparent" x1="0%" y1="85%" x2="100%" y2="15%">
+      <stop offset="0%" stop-color="#1EAE93" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#1E88E5" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#16499E" stop-opacity="0.78"/>
+    </linearGradient>
+    <filter id="glow_t1_transparent" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <mask id="orbitMask_t1_transparent" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="720">
+      <rect x="0" y="0" width="1200" height="720" fill="white"/>
+      <g fill="black" stroke="black" stroke-width="18" stroke-linejoin="round">
+        <path d="M 378 232 L 412 214 L 412 464 Q 468 464 524 457 L 513 480 L 378 480 Z"/>
+        <path d="M 562 336 L 594 320 L 594 480 L 562 480 Z"/>
+        <path d="M 644 355 C 660 322 690 313 724 313 C 767 313 790 336 790 378 L 790 470 L 780 480 L 758 480 L 758 456 C 740 476 717 485 690 485 C 654 485 632 464 632 436 C 632 406 658 388 704 384 L 758 378 C 758 346 742 331 718 331 C 694 331 676 344 666 368 Z M 758 394 L 712 399 C 678 403 662 415 662 435 C 662 454 678 467 702 467 C 728 467 748 456 758 438 Z" fill-rule="evenodd"/>
+      </g>
+      <circle cx="596" cy="252" r="64" fill="black"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#orbitMask_t1_transparent)">
+    <g transform="translate(590,368) rotate(-20)">
+      <ellipse cx="0" cy="0" rx="345" ry="132" fill="none" stroke="url(#orbitDark_t1_transparent)" stroke-width="4.2" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g fill="url(#letterPearl_t1_transparent)" stroke="#79E5CB" stroke-width="1.8" stroke-opacity="0.55">
+    <path d="M 378 232 L 412 214 L 412 464 Q 468 464 524 457 L 513 480 L 378 480 Z"/>
+    <path d="M 562 336 L 594 320 L 594 480 L 562 480 Z"/>
+    <path d="M 644 355 C 660 322 690 313 724 313 C 767 313 790 336 790 378 L 790 470 L 780 480 L 758 480 L 758 456 C 740 476 717 485 690 485 C 654 485 632 464 632 436 C 632 406 658 388 704 384 L 758 378 C 758 346 742 331 718 331 C 694 331 676 344 666 368 Z M 758 394 L 712 399 C 678 403 662 415 662 435 C 662 454 678 467 702 467 C 728 467 748 456 758 438 Z" fill-rule="evenodd"/>
+  </g>
+  <g filter="url(#glow_t1_transparent)">
+    <g transform="translate(596,252) scale(1.22)" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="0.6" stroke-linejoin="round">
+      <polygon points="0,0 46,-46 0,-14" fill="#E9FFFA"/>
+      <polygon points="0,0 14,0 46,-46" fill="#79E5CB"/>
+      <polygon points="0,0 21,20 14,0" fill="#7DD3FC"/>
+      <polygon points="0,0 0,14 21,20" fill="#2196F3"/>
+      <polygon points="0,0 -45,44 0,14" fill="#16499E"/>
+      <polygon points="0,0 -14,0 -45,44" fill="#79E5CB"/>
+      <polygon points="0,0 -21,-20 -14,0" fill="#5CE1D1"/>
+      <polygon points="0,0 0,-14 -21,-20" fill="#C7FFF2"/>
+      <polygon points="0,-7 7,0 0,7 -7,0" fill="#FFFFFF" stroke="none" opacity="0.95"/>
+    </g>
+  </g>
+  <g filter="url(#glow_t1_transparent)">
+    <g transform="translate(723.5,200.3)">
+      <path d="M 0 -26 Q 0 0 26 0 Q 0 0 0 26 Q 0 0 -26 0 Q 0 0 0 -26 Z" fill="#A7FFF0"/>
+      <path d="M -13.52 -13.52 L 13.52 13.52 M 13.52 -13.52 L -13.52 13.52" stroke="#A7FFF0" stroke-width="1.8" stroke-linecap="round" opacity="0.88"/>
+      <circle cx="0" cy="0" r="4.16" fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>
