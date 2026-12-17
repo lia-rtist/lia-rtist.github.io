@@ -6,7 +6,7 @@
 window.LIA_CONFIG = {
   artistName: "Lía",
   handle: "@lia_rtist",
-  bookingEmail: "booking@lia-rtist.com", // Replace with your real booking email
+  bookingEmail: "hello.liartist@gmail.com",
 
   socials: {
     youtube: "https://youtube.com/@lia_rtist",
