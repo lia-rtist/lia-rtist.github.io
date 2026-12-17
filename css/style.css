@@ -335,6 +335,7 @@ a { color: inherit; text-decoration: none; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   position: relative;
   z-index: 2;
 }
@@ -362,7 +363,8 @@ a { color: inherit; text-decoration: none; }
   color: var(--ice);
   opacity: 0.85;
 }
-.photo-frame.has-photo .photo-placeholder { display: none; }
+.photo-frame.has-photo .photo-placeholder,
+.biolink-hero.has-photo .photo-placeholder { display: none; }
 
 /* ==================== SECTIONS ==================== */
 .section-dark {
@@ -619,6 +621,24 @@ a { color: inherit; text-decoration: none; }
   background: #081833;
   border: 1px solid var(--border-aqua);
 }
+.setlist-panel-wide {
+  display: grid;
+  grid-template-columns: 1.45fr 0.55fr;
+  gap: 28px;
+  align-items: center;
+}
+@media (max-width: 860px) {
+  .setlist-panel-wide { grid-template-columns: 1fr; }
+}
+.tech-card {
+  padding: 22px 24px;
+  border-top: 0;
+  border-radius: 16px;
+  background: rgba(14, 38, 76, 0.58);
+  border: 1px solid rgba(121, 229, 203, 0.24);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
 .setlist-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -781,7 +801,7 @@ body.biolink-body {
 }
 .biolink-hero {
   position: relative;
-  height: 290px;
+  height: 390px;
   overflow: hidden;
   background: radial-gradient(circle at 50% 35%, #163E7A 0%, #071426 100%);
 }
@@ -789,22 +809,22 @@ body.biolink-body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center 20%;
 }
 .biolink-hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(7,20,38,0.08) 0%, rgba(7,20,38,0.18) 52%, rgba(8,22,44,0.96) 100%);
+  background: linear-gradient(180deg, rgba(7,20,38,0.02) 0%, rgba(7,20,38,0.06) 60%, rgba(8,22,44,0.88) 88%, rgba(8,22,44,0.98) 100%);
   z-index: 3;
 }
 .biolink-logo-overlay {
   position: absolute;
   left: 50%;
-  bottom: 14px;
+  bottom: 6px;
   transform: translateX(-50%);
-  width: 150px;
+  width: 140px;
   z-index: 4;
-  filter: drop-shadow(0 6px 20px rgba(4, 11, 22, 0.85));
+  filter: drop-shadow(0 6px 20px rgba(4, 11, 22, 0.92));
 }
 .biolink-body-inner {
   padding: 12px 24px 28px;
