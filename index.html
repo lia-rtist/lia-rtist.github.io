@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lía (@lia_rtist) — Anisong, J-Pop &amp; K-Pop Live Vocalist</title>
-  <meta name="description" content="Official live stage portfolio and booking page for Lía (@lia_rtist) — Anisong, J-Pop &amp; K-Pop vocalist available for European conventions (July 2027)." />
+  <meta name="description" content="Official artist portfolio and booking page for Lía (@lia_rtist) — Anisong, J-Pop &amp; K-Pop vocalist available for European conventions (July 2027)." />
 
   <!-- Open Graph / Social Link Preview -->
   <meta property="og:type" content="website" />
@@ -13,13 +13,12 @@
   <meta property="og:description" content="Live concert stages, vocal covers, bilingual MC hosting &amp; July 2027 European convention bookings." />
   <meta property="og:image" content="https://lia-rtist.github.io/assets/brand/og-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#071426" />
+  <meta name="theme-color" content="#040B16" />
 
   <link rel="icon" href="favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32x32.png" />
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
 
-  <!-- Brand Typography (Google Fonts with graceful system fallback) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -27,20 +26,21 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <div class="stage-aurora" aria-hidden="true"></div>
   <canvas id="starfield-canvas" aria-hidden="true"></canvas>
 
-  <!-- ==================== STICKY NAVBAR ==================== -->
-  <header class="site-nav">
-    <div class="container nav-inner">
+  <!-- ==================== FLOATING CAPSULE NAVBAR ==================== -->
+  <div class="nav-wrap">
+    <header class="site-nav">
       <a href="#top" class="nav-brand" aria-label="Lía Home">
         <img src="assets/brand/logo-neo-tokyo.svg" alt="Lía" class="nav-logo" />
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#about" data-i18n="navAbout">About</a>
-        <a href="#experience" data-i18n="navExperience">Experience</a>
-        <a href="#media" data-i18n="navMedia">Media &amp; Repertoire</a>
-        <a href="#booking" data-i18n="navBooking">Booking 2027</a>
+        <a href="#about" data-i18n="navAbout">Profile</a>
+        <a href="#experience" data-i18n="navExperience">Stage Archive</a>
+        <a href="#media" data-i18n="navMedia">Repertoire</a>
+        <a href="#booking" data-i18n="navBooking">Tour 2027</a>
         <a href="links/" class="nav-pill"><span data-i18n="navLinks">Links</span> ↗</a>
       </nav>
 
@@ -48,209 +48,263 @@
         <button class="lang-btn active" data-lang="en">EN</button>
         <button class="lang-btn" data-lang="es">ES</button>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <main id="top">
-    <!-- ==================== HERO ==================== -->
+    <!-- ==================== EDITORIAL PRISM HERO ==================== -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow" data-i18n="heroEyebrow">ANISONG · J-POP · K-POP VOCALIST</div>
-          <div class="hero-logo-wrap">
-            <img src="assets/brand/logo-diamond-orbit.svg" alt="Lía Official Diamond Orbit Logo" />
+          <div class="hero-top-meta">
+            <span class="live-chip"><span class="live-dot"></span><span data-i18n="heroTourChip">Europe Tour · July 2027</span></span>
+            <span class="handle-chip">@lia_rtist</span>
           </div>
-          <h1 class="hero-headline" data-i18n="heroTitle">Anisong &amp; J-Pop Stage Vocalist</h1>
+
+          <img src="assets/brand/logo-diamond-orbit.svg" alt="Lía official logo" class="hero-brand-mark" />
+
+          <h1 class="hero-title" data-i18n="heroTitle">Anisong &amp; J-Pop Stage Vocalist</h1>
           <p class="hero-lead" data-i18n="heroLead">
             High-energy live stages, broadcast-quality vocal production, and bilingual convention hosting — bringing anime, J-Pop, and K-Pop music to international audiences.
           </p>
 
-          <div class="hero-meta-row">
-            <span class="meta-pill"><span class="meta-dot"></span><span data-i18n="heroBase">Santiago, Chile → Lüneburg, Germany · July 2027</span></span>
-            <span class="meta-pill">@lia_rtist</span>
-          </div>
-
           <div class="hero-actions">
             <a href="#booking" class="btn btn-primary" data-i18n="heroCtaPrimary">Request a July 2027 Date</a>
-            <a href="links/" class="btn btn-outline"><span data-i18n="heroCtaSecondary">Bio &amp; Social Links</span> ↗</a>
+            <a href="links/" class="btn btn-ghost"><span data-i18n="heroCtaSecondary">Bio &amp; Social Links</span> ↗</a>
+          </div>
+
+          <div class="hero-genre-row">
+            <span class="genre-tag">Anisong</span>
+            <span class="genre-tag">J-Pop Idol</span>
+            <span class="genre-tag">K-Pop Vocal</span>
+            <span class="genre-tag" data-i18n="heroTagMc">Bilingual MC</span>
           </div>
         </div>
 
-        <div class="portrait-stage">
-          <div class="orbit-ring" aria-hidden="true"></div>
-          <div class="orbit-ring-2" aria-hidden="true"></div>
-          <div class="photo-frame circle">
-            <img class="real-photo" data-photo-key="hero" alt="Lía stage portrait" />
-            <div class="photo-placeholder">
-              <img class="ph-emblem" src="assets/brand/badge-orbit.svg" alt="" />
-              <span data-i18n="photoHintHero">Drop hero.jpg into assets/photos/</span>
-            </div>
+        <div class="hero-visual">
+          <div class="arch-portrait">
+            <img class="real-photo" data-photo-key="hero" alt="Lía portrait with star and moon stage makeup" />
+            <div class="arch-scrim"></div>
           </div>
-        </div>
-      </div>
-    </section>
+          <div class="prism-corner" aria-hidden="true">✦</div>
 
-    <!-- ==================== ABOUT ME ==================== -->
-    <section id="about" class="section-dark">
-      <div class="container about-grid">
-        <div>
-          <div class="eyebrow" data-i18n="aboutEyebrow">WHO I AM</div>
-          <h2 class="section-title">
-            <span data-i18n="aboutTitle">About Me</span>
-            <span class="pronoun-chip" data-i18n="aboutPronouns">she / her</span>
-          </h2>
-          <p class="about-text" data-i18n="aboutBody"></p>
-
-          <div class="stats-row">
-            <div class="stat-card">
-              <div class="stat-num" data-i18n="stat1Num">10+</div>
-              <div class="stat-lbl" data-i18n="stat1Lbl">Years Vocal Production</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-num" data-i18n="stat2Num">9</div>
-              <div class="stat-lbl" data-i18n="stat2Lbl">Years Idol Direction</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-num" data-i18n="stat3Num">EN · ES · JP</div>
-              <div class="stat-lbl" data-i18n="stat3Lbl">Live Stage Languages (+DE)</div>
-            </div>
-          </div>
-
-          <img src="assets/brand/signature-aqua.svg" alt="Lía handwritten signature" class="sig-inline" />
-        </div>
-
-        <div class="photo-frame rounded" style="aspect-ratio: 4 / 5; max-width: 400px; margin: 0 auto;">
-          <img class="real-photo" data-photo-key="about" alt="Lía close-up portrait" />
-          <div class="photo-placeholder">
-            <img class="ph-emblem" src="assets/brand/logo-diamond-orbit.svg" style="width:140px;" alt="" />
-            <span data-i18n="photoHintAbout">Drop about.jpg into assets/photos/</span>
+          <div class="floating-pass">
+            <div class="pass-kicker" data-i18n="heroPassLabel">NOW BOOKING · SHOWACT</div>
+            <div class="pass-route" data-i18n="heroBase">Santiago, Chile → Lüneburg, Germany · July 2027</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== EXPERIENCE & TRAINING ==================== -->
-    <section id="experience" class="section-pearl">
-      <div class="container exp-layout">
-        <div class="exp-sticky">
-          <div class="eyebrow dark-mode" data-i18n="expEyebrow">STAGE CREDENTIALS</div>
-          <h2 class="section-title" style="color:var(--text-dark);" data-i18n="expTitle">Relevant Experience &amp; Training</h2>
-
-          <div class="photo-frame rounded" style="aspect-ratio: 4 / 5; margin: 22px 0;">
-            <img class="real-photo" data-photo-key="stage" alt="Lía performing live on stage" />
-            <div class="photo-placeholder">
-              <img class="ph-emblem" src="assets/brand/badge-orbit.svg" alt="" />
-              <span data-i18n="photoHintStage">Drop stage.jpg into assets/photos/</span>
-            </div>
-          </div>
-
-          <img src="assets/brand/signature-dark.svg" alt="Lía handwritten signature" class="sig-inline" style="opacity:0.78;" />
-        </div>
-
-        <div class="timeline">
-          <article class="timeline-card">
-            <div class="tl-date" data-i18n="exp1Date">2017 – 2026</div>
-            <h3 class="tl-role" data-i18n="exp1Role">CO-FOUNDER &amp; LEAD PERFORMER</h3>
-            <div class="tl-org" data-i18n="exp1Org">Kibatsu Melody</div>
-            <p class="tl-desc" data-i18n="exp1Desc"></p>
-          </article>
-
-          <article class="timeline-card">
-            <div class="tl-date" data-i18n="exp2Date">2015 – Present</div>
-            <h3 class="tl-role" data-i18n="exp2Role">ANISONG VOCALIST &amp; STAGE PERFORMER</h3>
-            <div class="tl-org" data-i18n="exp2Org">Lía | @lia_rtist</div>
-            <p class="tl-desc" data-i18n="exp2Desc"></p>
-          </article>
-
-          <article class="timeline-card">
-            <div class="tl-date" data-i18n="exp3Date">2019 – Present</div>
-            <h3 class="tl-role" data-i18n="exp3Role">MUSICAL TRAINING &amp; LEADERSHIP</h3>
-            <div class="tl-org" data-i18n="exp3Org">University Level</div>
-            <p class="tl-desc" data-i18n="exp3Desc"></p>
-          </article>
-        </div>
+    <!-- ==================== KINETIC MARQUEE RIBBON ==================== -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="star">✦</span> ANISONG</span>
+        <span class="marquee-item"><span class="star">✦</span> J-POP</span>
+        <span class="marquee-item"><span class="star">✦</span> K-POP</span>
+        <span class="marquee-item"><span class="star">✦</span> LIVE VOCALS</span>
+        <span class="marquee-item"><span class="star">✦</span> BILINGUAL MC</span>
+        <span class="marquee-item"><span class="star">✦</span> SANTIAGO → LÜNEBURG 2027</span>
+        <span class="marquee-item"><span class="star">✦</span> @LIA_RTIST</span>
+        <span class="marquee-item"><span class="star">✦</span> ANISONG</span>
+        <span class="marquee-item"><span class="star">✦</span> J-POP</span>
+        <span class="marquee-item"><span class="star">✦</span> K-POP</span>
+        <span class="marquee-item"><span class="star">✦</span> LIVE VOCALS</span>
+        <span class="marquee-item"><span class="star">✦</span> BILINGUAL MC</span>
+        <span class="marquee-item"><span class="star">✦</span> SANTIAGO → LÜNEBURG 2027</span>
+        <span class="marquee-item"><span class="star">✦</span> @LIA_RTIST</span>
       </div>
-    </section>
+    </div>
 
-    <!-- ==================== MEDIA & INTERACTIVE REPERTOIRE ==================== -->
-    <section id="media" class="section-sapphire">
+    <!-- ==================== DARK-SAPPHIRE BENTO PROFILE ==================== -->
+    <section id="about" class="section-block">
       <div class="container">
-        <div class="eyebrow" data-i18n="mediaEyebrow">WATCH &amp; LISTEN</div>
-        <h2 class="section-title" data-i18n="mediaTitle">Performance Media &amp; Repertoire</h2>
+        <div class="bento-profile">
+          <div class="bento-left-stack">
+            <div class="glass-card">
+              <div class="kicker" data-i18n="aboutEyebrow">ARTIST PROFILE</div>
+              <h2 class="section-heading">
+                <span data-i18n="aboutTitle">About Lía</span>
+                <span class="pronoun-chip" data-i18n="aboutPronouns">she / her</span>
+              </h2>
+              <p class="bio-copy" data-i18n="aboutBody"></p>
 
-        <div class="media-top-grid">
-          <div id="video-pair" class="video-pair"></div>
-          <div class="style-box">
-            <h3 data-i18n="mediaStyleTitle">Vocal Style &amp; Stage Dynamics</h3>
-            <p data-i18n="mediaStyleDesc"></p>
-          </div>
-        </div>
-
-        <div class="setlist-panel setlist-panel-wide">
-          <div class="setlist-main">
-            <div class="eyebrow" data-i18n="setlistEyebrow">SAMPLE SETLIST PROFILES</div>
-            <h3 class="section-title" style="font-size:26px;margin-bottom:18px;" data-i18n="setlistTitle">Tailored Convention Setlists</h3>
-
-            <div class="setlist-tabs" role="tablist">
-              <button class="setlist-tab active" data-set="anisong" data-i18n="tabAnisong">Classic &amp; Modern Anisong</button>
-              <button class="setlist-tab" data-set="ballads" data-i18n="tabBallads">Shojo &amp; Emotive Ballads</button>
-              <button class="setlist-tab" data-set="jpop" data-i18n="tabJpop">J-Pop &amp; City Pop</button>
-              <button class="setlist-tab" data-set="kpop" data-i18n="tabKpop">K-Pop &amp; SHINee / TAEMIN</button>
+              <div class="lang-pill-strip">
+                <span class="lang-tag" data-i18n="langEs">ES · Native</span>
+                <span class="lang-tag" data-i18n="langEn">EN · Fluent</span>
+                <span class="lang-tag" data-i18n="langJp">JP · Singing</span>
+                <span class="lang-tag" data-i18n="langDe">DE · Studying</span>
+              </div>
             </div>
 
-            <div class="setlist-content" style="margin-bottom:0;">
-              <p id="setlist-desc"></p>
-              <div id="setlist-tracks" class="setlist-tracks"></div>
+            <div class="metrics-bento">
+              <div class="metric-tile">
+                <div class="metric-val" data-i18n="stat1Num">10+</div>
+                <div class="metric-lbl" data-i18n="stat1Lbl">Years Vocal Production</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-val" data-i18n="stat2Num">9</div>
+                <div class="metric-lbl" data-i18n="stat2Lbl">Years Idol Direction</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-val" data-i18n="stat3Num">EN · ES · JP</div>
+                <div class="metric-lbl" data-i18n="stat3Lbl">Live Stage Languages (+DE)</div>
+              </div>
             </div>
           </div>
 
-          <div class="tech-strip tech-card">
-            <strong data-i18n="techTitle">Minimal Technical Setup Required</strong>
-            <span data-i18n="techDesc"></span>
+          <div class="editorial-photo-card">
+            <img class="real-photo" data-photo-key="about" alt="Lía editorial portrait" />
+            <div class="photo-caption-bar">
+              <span>LÍA · @LIA_RTIST</span>
+              <span>SANTIAGO, CL</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== BOOKING & CONDITIONS ==================== -->
-    <section id="booking" class="section-dark">
+    <!-- ==================== STAGE ARCHIVE (EXPERIENCE) ==================== -->
+    <section id="experience" class="archive-band">
       <div class="container">
-        <div class="booking-card">
-          <div class="eyebrow" data-i18n="bookEyebrow">EUROPEAN SHOWACT TOUR</div>
-          <h2 class="section-title" data-i18n="bookTitle">Booking &amp; Conditions: July 2027</h2>
-          <p class="hero-lead" style="margin:0 auto;" data-i18n="bookSub"></p>
+        <div class="archive-grid">
+          <div class="archive-poster">
+            <div class="kicker" data-i18n="expEyebrow">STAGE CREDENTIALS</div>
+            <h2 class="section-heading" data-i18n="expTitle">Stage Archive &amp; Musical Training</h2>
 
-          <div class="conditions-grid">
-            <div class="cond-item">
-              <h4 data-i18n="cond1Title">Tour Base (July 2027)</h4>
-              <p data-i18n="cond1Desc"></p>
-            </div>
-            <div class="cond-item">
-              <h4 data-i18n="cond2Title">Event Requirements</h4>
-              <p data-i18n="cond2Desc"></p>
-            </div>
-            <div class="cond-item">
-              <h4 data-i18n="cond3Title">Accommodation</h4>
-              <p data-i18n="cond3Desc"></p>
+            <div class="poster-frame">
+              <div class="poster-overlay-top">
+                <span>33.4°S → 53.2°N</span>
+                <span>ARCHIVE 2012–2027</span>
+              </div>
+              <img class="real-photo" data-photo-key="stage" alt="Lía candid diagonal stage-light portrait" />
+              <div class="arch-scrim"></div>
             </div>
           </div>
 
-          <div class="booking-actions">
-            <a data-href="link-mailto" href="mailto:hello.liartist@gmail.com" class="btn btn-primary" data-i18n="bookEmailCta">Request a July 2027 Date</a>
-            <button id="btn-copy-email" type="button" class="btn btn-outline" data-i18n="bookCopyCta">Copy Booking Email</button>
-          </div>
-          <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+          <div class="chapters-stack">
+            <article class="chapter-card">
+              <div class="chapter-head">
+                <span class="chapter-num">CHAPTER 01</span>
+                <span class="chapter-date" data-i18n="exp1Date">2017 – 2026</span>
+              </div>
+              <h3 class="chapter-role" data-i18n="exp1Role">Co-Founder &amp; Lead Performer</h3>
+              <div class="chapter-org" data-i18n="exp1Org">Kibatsu Melody</div>
+              <p class="chapter-desc" data-i18n="exp1Desc"></p>
+            </article>
 
-          <div class="social-row">
-            <a data-href="link-youtube" href="https://youtube.com/@lia_rtist" target="_blank" rel="noopener" class="social-icon-btn" aria-label="YouTube">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-            </a>
-            <a data-href="link-instagram" href="https://instagram.com/lia_rtist" target="_blank" rel="noopener" class="social-icon-btn" aria-label="Instagram">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-            </a>
-            <a data-href="link-x" href="https://x.com/lia_rtist" target="_blank" rel="noopener" class="social-icon-btn" aria-label="X">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2.25h3.3l-7.2 8.23L22.8 21.75h-6.6l-5.2-6.78-5.9 6.78H1.8l7.7-8.8L1.3 2.25h6.8l4.7 6.2 5.4-6.2zm-1.2 17.5h1.8L7.1 4.1H5.2l11.8 15.65z"/></svg>
-            </a>
+            <article class="chapter-card">
+              <div class="chapter-head">
+                <span class="chapter-num">CHAPTER 02</span>
+                <span class="chapter-date" data-i18n="exp2Date">2015 – Present</span>
+              </div>
+              <h3 class="chapter-role" data-i18n="exp2Role">Anisong Vocalist &amp; Stage Performer</h3>
+              <div class="chapter-org" data-i18n="exp2Org">Lía | @lia_rtist</div>
+              <p class="chapter-desc" data-i18n="exp2Desc"></p>
+            </article>
+
+            <article class="chapter-card">
+              <div class="chapter-head">
+                <span class="chapter-num">CHAPTER 03</span>
+                <span class="chapter-date" data-i18n="exp3Date">2019 – Present</span>
+              </div>
+              <h3 class="chapter-role" data-i18n="exp3Role">Musical Training &amp; Leadership</h3>
+              <div class="chapter-org" data-i18n="exp3Org">University Level</div>
+              <p class="chapter-desc" data-i18n="exp3Desc"></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONCERT CUE SHEET & MEDIA ==================== -->
+    <section id="media" class="section-block">
+      <div class="container">
+        <div class="kicker" data-i18n="mediaEyebrow">LIVE STAGE &amp; REPERTOIRE</div>
+        <h2 class="section-heading" data-i18n="mediaTitle">Concert Cue Sheet &amp; Media</h2>
+
+        <div class="stage-showcase-grid">
+          <div class="cue-monitor">
+            <div>
+              <div class="cue-header">
+                <span class="cue-status" data-i18n="setlistEyebrow">✦ SAMPLE SETLIST PROFILES</span>
+                <span class="handle-chip" style="font-size:10.5px;">4 SETS</span>
+              </div>
+
+              <div class="setlist-tabs" role="tablist">
+                <button class="setlist-tab active" data-set="anisong" data-i18n="tabAnisong">Classic &amp; Modern Anisong</button>
+                <button class="setlist-tab" data-set="ballads" data-i18n="tabBallads">Shojo &amp; Emotive Ballads</button>
+                <button class="setlist-tab" data-set="jpop" data-i18n="tabJpop">J-Pop &amp; City Pop</button>
+                <button class="setlist-tab" data-set="kpop" data-i18n="tabKpop">K-Pop &amp; SHINee / TAEMIN</button>
+              </div>
+
+              <div class="setlist-content">
+                <p id="setlist-desc"></p>
+                <div id="setlist-tracks" class="setlist-tracks"></div>
+              </div>
+            </div>
+
+            <div class="tech-bar">
+              <strong data-i18n="techTitle">Minimal Technical Setup Required</strong>
+              <span data-i18n="techDesc"></span>
+            </div>
+          </div>
+
+          <div id="video-pair" class="video-stack"></div>
+        </div>
+
+        <div class="vocal-banner">
+          <h3 data-i18n="mediaStyleTitle">Vocal Style &amp; Stage Dynamics</h3>
+          <p data-i18n="mediaStyleDesc"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIP TOUR PASS BOOKING ==================== -->
+    <section id="booking" class="section-block" style="padding-top: 24px;">
+      <div class="container">
+        <div class="vip-pass-card">
+          <div class="vip-pass-header">
+            <span data-i18n="bookEyebrow">✦ EUROPEAN SHOWACT TOUR · JULY 2027</span>
+            <span>BASE: LÜNEBURG, DE</span>
+          </div>
+
+          <div class="vip-pass-body">
+            <h2 class="section-heading" style="margin-bottom:12px;" data-i18n="bookTitle">Booking &amp; Conditions: July 2027</h2>
+            <p class="hero-lead" style="margin:0 auto;" data-i18n="bookSub"></p>
+
+            <div class="conditions-grid">
+              <div class="cond-item">
+                <h4 data-i18n="cond1Title">Tour Base (July 2027)</h4>
+                <p data-i18n="cond1Desc"></p>
+              </div>
+              <div class="cond-item">
+                <h4 data-i18n="cond2Title">Event Requirements</h4>
+                <p data-i18n="cond2Desc"></p>
+              </div>
+              <div class="cond-item">
+                <h4 data-i18n="cond3Title">Accommodation</h4>
+                <p data-i18n="cond3Desc"></p>
+              </div>
+            </div>
+
+            <div class="booking-actions">
+              <a data-href="link-mailto" href="mailto:hello.liartist@gmail.com" class="btn btn-primary" data-i18n="bookEmailCta">Request a July 2027 Date</a>
+              <button id="btn-copy-email" type="button" class="btn btn-ghost" data-i18n="bookCopyCta">Copy Booking Email</button>
+            </div>
+            <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+
+            <div class="social-row">
+              <a data-href="link-youtube" href="https://youtube.com/@lia_rtist" target="_blank" rel="noopener" class="social-icon-btn" aria-label="YouTube">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+              </a>
+              <a data-href="link-instagram" href="https://instagram.com/lia_rtist" target="_blank" rel="noopener" class="social-icon-btn" aria-label="Instagram">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a data-href="link-x" href="https://x.com/lia_rtist" target="_blank" rel="noopener" class="social-icon-btn" aria-label="X">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2.25h3.3l-7.2 8.23L22.8 21.75h-6.6l-5.2-6.78-5.9 6.78H1.8l7.7-8.8L1.3 2.25h6.8l4.7 6.2 5.4-6.2zm-1.2 17.5h1.8L7.1 4.1H5.2l11.8 15.65z"/></svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -259,9 +313,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div style="display:flex;align-items:center;gap:14px;">
-        <img src="assets/brand/signature-white.svg" alt="Lía" class="footer-sig" />
-        <span>© 2026 Lía · @lia_rtist</span>
+      <div class="footer-left">
+        <img src="assets/brand/logo-neo-tokyo.svg" alt="Lía" class="footer-logo" />
+        <span>© Lía · @lia_rtist</span>
       </div>
       <a href="links/" style="color:var(--pearl-aqua);font-weight:700;" data-i18n="footerBackLinks">Open Bio-Link Page ↗</a>
     </div>

@@ -177,11 +177,11 @@
       return `<a class="video-card" href="${v.fallbackUrl || 'https://youtube.com/@lia_rtist'}" target="_blank" rel="noopener">
         <div class="video-embed-box">
           <div class="play-orb">▶</div>
-          <span style="font-size:12.5px;font-weight:700;color:#79E5CB;">${cta}</span>
         </div>
         <div class="video-meta">
           <div class="video-tag">${tag}</div>
           <h4 class="video-title">${title}</h4>
+          <span class="video-cta-mini">${cta}</span>
         </div>
       </a>`;
     }).join("");
