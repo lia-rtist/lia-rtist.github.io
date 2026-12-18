@@ -61,8 +61,8 @@ window.LIA_CONFIG = {
     x: "https://x.com/lia_rtist",
     tiktok: "https://tiktok.com/@lia_rtist",
     coversPlaylist: "https://youtube.com/@lia_rtist/videos",
-    liveStagesPlaylist: "https://youtube.com/@lia_rtist/videos",
-    fancamsLink: "https://instagram.com/lia_rtist"
+    liveStagesPlaylist: "https://www.instagram.com/reel/DFnXgQ3xdZ9/",
+    fancamsLink: "https://www.instagram.com/p/Dfk0qNfkYS1/"
   },
 
   photos: {
