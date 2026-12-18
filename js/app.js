@@ -131,8 +131,9 @@
     applyTourState(lang);
     // Update active setlist panel text
     renderActiveSetlist();
-    // Update video cards, optional audio player & optional live gallery
+    // Update video cards, conventions, optional audio player & optional live gallery
     renderVideos();
+    renderConventions();
     renderAudioPlayer();
     renderLiveGallery();
   }
@@ -226,10 +227,17 @@
     });
   });
 
-  // 5. Featured Performance Video Cards (Playable YouTube embed + Branded Instagram Reel showcase cards)
+  // 5. Featured Performance Video Cards (Playable YouTube embed + Playable Instagram Reel embeds)
+  function extractReelCode(v) {
+    if (v.reelCode && v.reelCode.trim()) return v.reelCode.trim();
+    const m = String(v.url || "").match(/\/reel\/([^/?#]+)/i);
+    return m ? m[1] : "";
+  }
+
   function renderVideos() {
-    const grid = document.getElementById("video-pair");
-    if (!grid || !cfg.videos) return;
+    const ytHost = document.getElementById("yt-showcase");
+    const reelsHost = document.getElementById("reels-showcase");
+    if ((!ytHost && !reelsHost) || !cfg.videos) return;
     const strings = dict[currentLang] || dict.en;
     const ytItems = cfg.videos.filter(v => v.type === "youtube" && v.youtubeId);
     const reelItems = cfg.videos.filter(v => v.type === "reel" && v.url);
@@ -255,42 +263,45 @@
     }).join("");
 
     const igSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`;
-    const reelsHtml = reelItems.length ? `<div class="reels-pair">${reelItems.map(v => {
+    const reelsHtml = reelItems.map(v => {
+      const code = extractReelCode(v);
       const title = strings[v.titleKey] || "Live Reel";
       const tag = strings[v.tagKey] || "IG REEL";
       const cta = strings.vidWatchReelCta || "Watch Reel on Instagram ↗";
-      if (v.thumbnail && v.thumbnail.trim()) {
-        return `<a class="reel-card has-thumb prism-hover" href="${v.url}" target="_blank" rel="noopener">
-          <div class="reel-thumb-wrap">
-            <img src="${v.thumbnail}" alt="${title}" loading="lazy" />
-            <div class="reel-thumb-scrim"></div>
-          </div>
-          <div class="reel-body">
-            <div class="reel-top">
-              <span class="reel-badge">${igSvg}<span>${tag}</span></span>
-              <span class="reel-play-mini" aria-hidden="true">▶</span>
-            </div>
+      return `<div class="reel-embed-card">
+        <div class="reel-iframe-wrap">
+          <iframe src="https://www.instagram.com/reel/${encodeURIComponent(code)}/embed/" title="${title}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="yt-meta-bar">
+          <div>
+            <div class="reel-badge" style="margin-bottom:4px;">${igSvg}<span>${tag}</span></div>
             <h4 class="video-title">${title}</h4>
-            <span class="video-cta-mini">${cta}</span>
           </div>
-        </a>`;
-      }
-      return `<a class="reel-card prism-hover" href="${v.url}" target="_blank" rel="noopener">
-        <div class="reel-top">
-          <span class="reel-badge">${igSvg}<span>${tag}</span></span>
-          <span class="reel-play-mini" aria-hidden="true">▶</span>
+          <a href="${v.url}" target="_blank" rel="noopener" class="video-cta-mini">${cta}</a>
         </div>
-        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
-          <h4 class="video-title">${title}</h4>
-          <span class="reel-eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        </div>
-        <span class="video-cta-mini">${cta}</span>
-      </a>`;
-    }).join("")}</div>` : "";
+      </div>`;
+    }).join("");
 
-    grid.innerHTML = ytHtml + reelsHtml;
-    grid.querySelectorAll(".video-tag, .video-title").forEach(el => setNoBreakText(el, el.textContent));
-    bindPrismHover(grid);
+    if (ytHost) {
+      ytHost.innerHTML = ytHtml;
+      ytHost.querySelectorAll(".video-tag, .video-title").forEach(el => setNoBreakText(el, el.textContent));
+    }
+    if (reelsHost) {
+      reelsHost.innerHTML = reelsHtml;
+      reelsHost.querySelectorAll(".reel-badge span, .video-title").forEach(el => setNoBreakText(el, el.textContent));
+    }
+  }
+
+  // 5a. Render Featured Past Conventions Strip
+  function renderConventions() {
+    const wrap = document.getElementById("conventions-wrap");
+    const list = document.getElementById("conventions-pills");
+    if (!wrap || !list) return;
+    const items = Array.isArray(cfg.conventions) ? cfg.conventions : [];
+    if (!items.length) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    list.innerHTML = items.map(name => `<span class="conv-pill">${name}</span>`).join("");
+    list.querySelectorAll(".conv-pill").forEach(el => setNoBreakText(el, el.textContent));
   }
 
   // 5b. Sync Latest YouTube Cover Card on /links automatically with site-config.js

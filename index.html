@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=9" />
+  <link rel="stylesheet" href="css/style.css?v=10" />
 </head>
 <body>
   <div class="stage-aurora" aria-hidden="true"></div>
@@ -228,6 +228,13 @@
           </div>
         </div>
 
+        <!-- Past Conventions & Live Stages Credibility Strip -->
+        <div id="conventions-wrap" class="conventions-strip prism-hover" data-reveal>
+          <div class="kicker" style="margin-bottom:12px;" data-i18n="conventionsKicker">✦ FEATURED CONVENTIONS &amp; STAGES</div>
+          <div id="conventions-pills" class="conventions-pills"></div>
+          <p class="conventions-note" data-i18n="conventionsNote"></p>
+        </div>
+
         <!-- Optional Live Stage Moments Strip (auto-appears when liveGallery has photos in site-config.js) -->
         <div id="live-gallery-wrap" class="live-gallery-strip" hidden data-reveal>
           <div class="kicker" data-i18n="liveMomentsKicker">✦ LIVE STAGE MOMENTS</div>
@@ -243,39 +250,48 @@
         <h2 class="section-heading" data-i18n="mediaTitle">Concert Cue Sheet &amp; Media</h2>
 
         <div class="stage-showcase-grid">
-          <div class="media-left-col">
-            <div class="cue-monitor">
-              <div class="cue-header">
-                <span class="cue-status" data-i18n="setlistEyebrow">✦ SAMPLE SETLIST PROFILES</span>
-                <span class="handle-chip" style="font-size:10.5px;">4 SETS</span>
-              </div>
-
-              <div class="setlist-tabs" role="tablist">
-                <button class="setlist-tab active" data-set="anisong" data-i18n="tabAnisong">Classic &amp; Modern Anisong</button>
-                <button class="setlist-tab" data-set="ballads" data-i18n="tabBallads">Shojo &amp; Emotive Ballads</button>
-                <button class="setlist-tab" data-set="jpop" data-i18n="tabJpop">J-Pop &amp; City Pop</button>
-                <button class="setlist-tab" data-set="kpop" data-i18n="tabKpop">K-Pop</button>
-              </div>
-
-              <div class="setlist-content">
-                <p id="setlist-desc"></p>
-                <div id="setlist-tracks" class="setlist-tracks"></div>
-              </div>
-
-              <div class="tech-bar">
-                <strong data-i18n="techTitle">Minimal Technical Setup Required</strong>
-                <span data-i18n="techDesc"></span>
-              </div>
+          <div class="cue-monitor">
+            <div class="cue-header">
+              <span class="cue-status" data-i18n="setlistEyebrow">✦ SAMPLE SETLIST PROFILES</span>
+              <span class="handle-chip" style="font-size:10.5px;">4 SETS</span>
             </div>
 
+            <div class="setlist-tabs" role="tablist">
+              <button class="setlist-tab active" data-set="anisong" data-i18n="tabAnisong">Classic &amp; Modern Anisong</button>
+              <button class="setlist-tab" data-set="ballads" data-i18n="tabBallads">Shojo &amp; Emotive Ballads</button>
+              <button class="setlist-tab" data-set="jpop" data-i18n="tabJpop">J-Pop &amp; City Pop</button>
+              <button class="setlist-tab" data-set="kpop" data-i18n="tabKpop">K-Pop</button>
+            </div>
+
+            <div class="setlist-content">
+              <p id="setlist-desc"></p>
+              <div id="setlist-tracks" class="setlist-tracks"></div>
+            </div>
+
+            <div class="stage-specs-strip" aria-label="Stage specifications">
+              <span class="stage-spec-chip" data-i18n="spec1">1 Solo Performer</span>
+              <span class="stage-spec-chip" data-i18n="spec2">20–60 Min Sets</span>
+              <span class="stage-spec-chip" data-i18n="spec3">1 Handheld Mic + Playback</span>
+              <span class="stage-spec-chip" data-i18n="spec4">5-Min Changeover</span>
+            </div>
+
+            <div class="tech-bar">
+              <strong data-i18n="techTitle">Minimal Technical Setup Required</strong>
+              <span data-i18n="techDesc"></span>
+            </div>
+          </div>
+
+          <div class="media-right-col">
+            <div id="yt-showcase"></div>
             <div class="vocal-banner prism-hover" data-reveal>
               <h3 data-i18n="mediaStyleTitle">Vocal Style &amp; Stage Dynamics</h3>
               <p data-i18n="mediaStyleDesc"></p>
             </div>
           </div>
-
-          <div id="video-pair" class="video-stack"></div>
         </div>
+
+        <!-- Embedded Live Instagram Reels Showcase -->
+        <div id="reels-showcase" class="reels-embed-grid" data-reveal></div>
 
         <!-- Built-In Studio Vocal & Mixing Showcase Player (driven by audioSamples in site-config.js) -->
         <div id="vocal-player-wrap" class="vocal-player-box prism-hover" hidden data-reveal>
@@ -448,8 +464,8 @@
     </div>
   </div>
 
-  <script src="site-config.js?v=9"></script>
-  <script src="js/translations.js?v=9"></script>
-  <script src="js/app.js?v=9"></script>
+  <script src="site-config.js?v=10"></script>
+  <script src="js/translations.js?v=10"></script>
+  <script src="js/app.js?v=10"></script>
 </body>
 </html>

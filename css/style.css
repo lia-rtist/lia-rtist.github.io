@@ -831,20 +831,106 @@ button { font-family: inherit; }
 /* ==================== CONCERT CUE SHEET & MEDIA ==================== */
 .stage-showcase-grid {
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
+  grid-template-columns: 1.16fr 0.84fr;
   gap: 20px;
   align-items: stretch;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 @media (max-width: 920px) {
   .stage-showcase-grid { grid-template-columns: 1fr; }
 }
 
-.media-left-col {
+.media-right-col {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.stage-specs-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stage-spec-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #DEFFF7;
+  background: rgba(22, 73, 158, 0.34);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+}
+
+.reels-embed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 960px;
+  margin: 0 auto 22px;
+}
+
+@media (max-width: 780px) {
+  .reels-embed-grid { grid-template-columns: 1fr; }
+}
+
+.reel-embed-card {
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--bg-glass);
+  border: 1px solid var(--line-aqua);
+  box-shadow: var(--shadow-deep);
+  display: flex;
+  flex-direction: column;
+}
+
+.reel-iframe-wrap {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  background: radial-gradient(circle at 50% 45%, #123468 0%, #051122 100%);
+  overflow: hidden;
+}
+
+.reel-iframe-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.conventions-strip {
+  margin-top: 26px;
+  padding: 22px 26px;
+  border-radius: 22px;
+  background: linear-gradient(150deg, rgba(12, 33, 66, 0.8) 0%, rgba(5, 14, 29, 0.92) 100%);
+  border: 1px solid rgba(121, 229, 203, 0.3);
+}
+
+.conventions-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.conv-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #F4FFFC;
+  background: rgba(121, 229, 203, 0.11);
+  border: 1px solid rgba(121, 229, 203, 0.36);
+}
+
+.conventions-note {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-soft);
+  text-wrap: pretty;
 }
 
 .cue-monitor {
@@ -907,6 +993,10 @@ button { font-family: inherit; }
   background: rgba(5, 14, 29, 0.72);
   border: 1px solid rgba(125, 211, 252, 0.2);
   margin-bottom: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .setlist-content p {

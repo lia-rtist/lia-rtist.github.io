@@ -87,16 +87,29 @@ window.LIA_CONFIG = {
     },
     {
       type: "reel",
+      reelCode: "C-3qL36vOR3",
       url: "https://www.instagram.com/reel/C-3qL36vOR3/",
       titleKey: "vidAcousticTitle",
       tagKey: "vidAcousticTag"
     },
     {
       type: "reel",
+      reelCode: "DFnXgQ3xdZ9",
       url: "https://www.instagram.com/reel/DFnXgQ3xdZ9/",
       titleKey: "vidCitypopTitle",
       tagKey: "vidCitypopTag"
     }
+  ],
+
+  /**
+   * Past Conventions & Live Stages (displayed in Stage Archive)
+   */
+  conventions: [
+    "AEX (Anime Expo)",
+    "Otagamer",
+    "KoreaPop",
+    "Minami Convention",
+    "Expo Hobbie"
   ],
 
   /**
