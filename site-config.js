@@ -88,14 +88,12 @@ window.LIA_CONFIG = {
     {
       type: "reel",
       url: "https://www.instagram.com/reel/C-3qL36vOR3/",
-      thumbnail: "assets/photos/reel-acoustic.jpg",
       titleKey: "vidAcousticTitle",
       tagKey: "vidAcousticTag"
     },
     {
       type: "reel",
       url: "https://www.instagram.com/reel/DFnXgQ3xdZ9/",
-      thumbnail: "assets/photos/reel-citypop.jpg",
       titleKey: "vidCitypopTitle",
       tagKey: "vidCitypopTag"
     }

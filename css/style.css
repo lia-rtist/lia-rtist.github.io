@@ -325,11 +325,12 @@ button { font-family: inherit; }
 }
 
 .hero-title {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
+  padding-bottom: 0.14em;
   font-family: 'Outfit', sans-serif;
   font-size: clamp(36px, 4.9vw, 58px);
   font-weight: 800;
-  line-height: 1.04;
+  line-height: 1.15;
   letter-spacing: -0.03em;
   text-wrap: balance;
   background: linear-gradient(135deg, #FFFFFF 0%, #E7FDFA 52%, #7DD3FC 100%);
