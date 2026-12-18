@@ -331,7 +331,6 @@ button { font-family: inherit; }
   font-weight: 800;
   line-height: 1.16;
   letter-spacing: -0.025em;
-  text-wrap: balance;
   color: #F4FFFC;
   text-shadow: 0 4px 32px rgba(125, 211, 252, 0.24), 0 0 18px rgba(121, 229, 203, 0.14);
 }

@@ -6,25 +6,32 @@
   const dict = window.LIA_I18N || {};
 
   // Prevent hyphenated words (e.g. K-Pop, J-Pop, high-energy) from splitting across lines
+  // Also supports explicit "\n" line breaks for intentional headline stacking
   function setNoBreakText(el, str) {
     const text = String(str);
-    const parts = text.split(/([A-Za-zÀ-ÿ0-9]+(?:-[A-Za-zÀ-ÿ0-9]+)+)/g);
-    if (parts.length === 1) {
+    const hasBreak = text.includes("\n");
+    const hasHyphen = /[A-Za-zÀ-ÿ0-9]+-[A-Za-zÀ-ÿ0-9]+/.test(text);
+    if (!hasBreak && !hasHyphen) {
       el.textContent = text;
       return;
     }
     el.textContent = "";
     const wrap = document.createElement("span");
-    parts.forEach((part, idx) => {
-      if (!part) return;
-      if (idx % 2 === 1) {
-        const span = document.createElement("span");
-        span.className = "nb";
-        span.textContent = part;
-        wrap.appendChild(span);
-      } else {
-        wrap.appendChild(document.createTextNode(part));
-      }
+    const lines = text.split("\n");
+    lines.forEach((line, lineIdx) => {
+      if (lineIdx > 0) wrap.appendChild(document.createElement("br"));
+      const parts = line.split(/([A-Za-zÀ-ÿ0-9]+(?:-[A-Za-zÀ-ÿ0-9]+)+)/g);
+      parts.forEach((part, idx) => {
+        if (!part) return;
+        if (idx % 2 === 1) {
+          const span = document.createElement("span");
+          span.className = "nb";
+          span.textContent = part;
+          wrap.appendChild(span);
+        } else {
+          wrap.appendChild(document.createTextNode(part));
+        }
+      });
     });
     el.appendChild(wrap);
   }

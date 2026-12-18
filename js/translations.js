@@ -11,7 +11,7 @@ window.LIA_I18N = {
     navLinks: "Links",
 
     heroEvergreenChip: "Available for Live Bookings",
-    heroTitle: "Anisong & J-Pop Stage Vocalist",
+    heroTitle: "Anisong & J-Pop\nStage Vocalist",
     heroLead: "High-energy live stages, broadcast-quality vocal production, and bilingual convention hosting — bringing anime, J-Pop, and K-Pop music to audiences in Chile and worldwide.",
     heroEvergreenPassLabel: "LIVE VOCALIST · CHILE & WORLDWIDE",
     heroEvergreenRoute: "Santiago, Chile · National & International Events",
@@ -152,7 +152,7 @@ window.LIA_I18N = {
     navLinks: "Enlaces",
 
     heroEvergreenChip: "Disponible para Booking",
-    heroTitle: "Vocalista de Anisong y J-Pop en Vivo",
+    heroTitle: "Vocalista de Anisong\ny J-Pop en Vivo",
     heroLead: "Presentaciones llenas de energía, producción vocal de calidad broadcast y conducción bilingüe en convenciones — llevando el Anisong, J-Pop y K-Pop a escenarios en Chile y el mundo.",
     heroEvergreenPassLabel: "VOCALISTA EN VIVO · CHILE Y EL MUNDO",
     heroEvergreenRoute: "Santiago, Chile · Eventos Nacionales e Internacionales",
