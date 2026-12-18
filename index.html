@@ -277,12 +277,17 @@
           <p data-i18n="mediaStyleDesc"></p>
         </div>
 
-        <!-- Optional Built-In 30s Vocal Player (auto-appears when audioSamples has MP3 clips in site-config.js) -->
-        <div id="vocal-player-wrap" class="vocal-player-box" hidden data-reveal>
-          <div class="kicker" style="margin-bottom:6px;" data-i18n="audioKicker">✦ QUICK VOCAL PREVIEW</div>
-          <h3 class="section-heading" style="font-size:22px;margin-bottom:4px;" data-i18n="audioTitle">Listen in 30 Seconds</h3>
+        <!-- Built-In Studio Vocal & Mixing Showcase Player (driven by audioSamples in site-config.js) -->
+        <div id="vocal-player-wrap" class="vocal-player-box prism-hover" hidden data-reveal>
+          <div class="vocal-player-head">
+            <div>
+              <div class="kicker" style="margin-bottom:6px;" data-i18n="audioKicker">✦ VOCAL &amp; MIXING SHOWCASE</div>
+              <h3 class="section-heading" style="font-size:24px;margin-bottom:6px;" data-i18n="audioTitle">Singing, Harmonies &amp; Studio Mixing</h3>
+              <p class="vocal-player-sub" data-i18n="audioSub"></p>
+            </div>
+          </div>
           <div id="vocal-player-list" class="vocal-player-list"></div>
-          <audio id="vocal-audio-el" preload="none"></audio>
+          <audio id="vocal-audio-el" preload="metadata"></audio>
         </div>
       </div>
     </section>

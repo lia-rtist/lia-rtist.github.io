@@ -297,8 +297,70 @@
     if (img) img.src = `https://i.ytimg.com/vi/${encodeURIComponent(yt.youtubeId)}/hqdefault.jpg`;
   }
 
-  // 5c. Optional Built-In Quick Vocal Audio Player (auto-shows when audioSamples has entries)
-  let playingAudioIdx = -1;
+  // 5c. Built-In Studio Vocal & Mixing Audio Player (auto-shows when audioSamples has entries)
+  let activeAudioIdx = -1;
+  let audioEventsBound = false;
+
+  function formatAudioTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const total = Math.floor(sec);
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  }
+
+  function updateAudioDeckUI() {
+    const audioEl = document.getElementById("vocal-audio-el");
+    const list = document.getElementById("vocal-player-list");
+    if (!audioEl || !list) return;
+    const playIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>`;
+    const pauseIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>`;
+    const volOnIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+    const volOffIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+
+    list.querySelectorAll(".audio-deck-card").forEach(card => {
+      const idx = Number(card.dataset.audioIdx);
+      const isActive = idx === activeAudioIdx;
+      const isPlaying = isActive && !audioEl.paused && !audioEl.ended;
+      card.classList.toggle("is-playing", isPlaying);
+
+      const playBtn = card.querySelector(".audio-play-orb");
+      if (playBtn) {
+        playBtn.innerHTML = isPlaying ? pauseIcon : playIcon;
+        playBtn.setAttribute("aria-label", isPlaying ? "Pause audio" : "Play audio");
+      }
+
+      const seek = card.querySelector(".audio-seek");
+      const timeEl = card.querySelector(".audio-time");
+      const muteBtn = card.querySelector(".audio-mute-btn");
+      const fallbackDur = card.dataset.duration || "0:00";
+
+      if (isActive && Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+        const pct = Math.min(100, Math.max(0, (audioEl.currentTime / audioEl.duration) * 100));
+        if (seek) {
+          seek.value = String(pct);
+          seek.style.setProperty("--progress", `${pct.toFixed(2)}%`);
+        }
+        if (timeEl) {
+          timeEl.textContent = `${formatAudioTime(audioEl.currentTime)} / ${formatAudioTime(audioEl.duration)}`;
+        }
+      } else if (!isActive) {
+        if (seek) {
+          seek.value = "0";
+          seek.style.setProperty("--progress", "0%");
+        }
+        if (timeEl) {
+          timeEl.textContent = `0:00 / ${fallbackDur}`;
+        }
+      }
+
+      if (muteBtn) {
+        muteBtn.innerHTML = audioEl.muted ? volOffIcon : volOnIcon;
+        muteBtn.setAttribute("aria-label", audioEl.muted ? "Unmute audio" : "Mute audio");
+      }
+    });
+  }
+
   function renderAudioPlayer() {
     const wrap = document.getElementById("vocal-player-wrap");
     const list = document.getElementById("vocal-player-list");
@@ -307,32 +369,105 @@
     const items = Array.isArray(cfg.audioSamples) ? cfg.audioSamples : [];
     if (!items.length) { wrap.hidden = true; return; }
     wrap.hidden = false;
+
+    if (activeAudioIdx === -1 && items.length > 0) {
+      activeAudioIdx = 0;
+      audioEl.src = items[0].src;
+    }
+
     list.innerHTML = items.map((item, idx) => {
-      const title = (currentLang === "es" ? item.titleEs : item.titleEn) || item.titleEn || "Vocal Sample";
-      const playing = playingAudioIdx === idx && !audioEl.paused;
-      return `<button type="button" class="audio-pill-btn${playing ? " playing" : ""}" data-audio-idx="${idx}">
-        <span class="reel-play-mini">${playing ? "❚❚" : "▶"}</span>
-        <span>
-          <span class="video-tag" style="display:block;margin-bottom:2px;">${item.tag || "VOCAL"}</span>
-          <strong style="font-size:13.5px;">${title}</strong>
-        </span>
-      </button>`;
+      const isEs = currentLang === "es";
+      const tag = (isEs ? item.tagEs : item.tagEn) || item.tag || "VOCAL & MIX";
+      const title = (isEs ? item.titleEs : item.titleEn) || item.titleEn || "Vocal & Mixing Showcase";
+      const credit = (isEs ? item.creditEs : item.creditEn) || "";
+      const badges = (isEs ? item.badgesEs : item.badgesEn) || [];
+      const dur = item.duration || "0:00";
+
+      const chipsHtml = badges.length
+        ? `<div class="audio-skill-chips">${badges.map(b => `<span class="audio-skill-chip">${b}</span>`).join("")}</div>`
+        : "";
+
+      return `<div class="audio-deck-card" data-audio-idx="${idx}" data-duration="${dur}">
+        <button type="button" class="audio-play-orb" data-action="toggle" aria-label="Play audio"></button>
+        <div class="audio-deck-main">
+          <div class="audio-deck-top">
+            <div class="audio-deck-meta">
+              <div class="video-tag">${tag}</div>
+              <h4 class="audio-deck-title">${title}</h4>
+              ${credit ? `<p class="audio-deck-credit">${credit}</p>` : ""}
+            </div>
+            <span class="audio-eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="audio-scrubber-row">
+            <input type="range" class="audio-seek" min="0" max="100" step="0.1" value="0" aria-label="Seek audio position" />
+            <span class="audio-time">0:00 / ${dur}</span>
+            <button type="button" class="audio-mute-btn" data-action="mute" aria-label="Mute audio"></button>
+          </div>
+          ${chipsHtml}
+        </div>
+      </div>`;
     }).join("");
-    list.querySelectorAll("[data-audio-idx]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.audioIdx);
-        if (playingAudioIdx === idx && !audioEl.paused) {
-          audioEl.pause();
-          playingAudioIdx = -1;
-        } else {
-          playingAudioIdx = idx;
-          audioEl.src = items[idx].src;
-          audioEl.play().catch(() => {});
-        }
-        renderAudioPlayer();
-      });
+
+    list.querySelectorAll(".video-tag, .audio-deck-title, .audio-deck-credit, .audio-skill-chip").forEach(el => {
+      setNoBreakText(el, el.textContent);
     });
-    audioEl.onended = () => { playingAudioIdx = -1; renderAudioPlayer(); };
+
+    list.querySelectorAll(".audio-deck-card").forEach(card => {
+      const idx = Number(card.dataset.audioIdx);
+      const toggleBtn = card.querySelector('[data-action="toggle"]');
+      const seek = card.querySelector(".audio-seek");
+      const muteBtn = card.querySelector('[data-action="mute"]');
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          if (activeAudioIdx === idx) {
+            if (audioEl.paused) {
+              audioEl.play().catch(() => {});
+            } else {
+              audioEl.pause();
+            }
+          } else {
+            activeAudioIdx = idx;
+            audioEl.src = items[idx].src;
+            audioEl.currentTime = 0;
+            audioEl.play().catch(() => {});
+          }
+          updateAudioDeckUI();
+        });
+      }
+
+      if (seek) {
+        seek.addEventListener("input", () => {
+          const pct = Number(seek.value);
+          seek.style.setProperty("--progress", `${pct.toFixed(2)}%`);
+          if (activeAudioIdx !== idx) {
+            activeAudioIdx = idx;
+            audioEl.src = items[idx].src;
+          }
+          if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+            audioEl.currentTime = (pct / 100) * audioEl.duration;
+          }
+          updateAudioDeckUI();
+        });
+      }
+
+      if (muteBtn) {
+        muteBtn.addEventListener("click", () => {
+          audioEl.muted = !audioEl.muted;
+          updateAudioDeckUI();
+        });
+      }
+    });
+
+    if (!audioEventsBound) {
+      audioEventsBound = true;
+      ["timeupdate", "loadedmetadata", "play", "pause", "ended", "volumechange"].forEach(evt => {
+        audioEl.addEventListener(evt, updateAudioDeckUI);
+      });
+    }
+
+    updateAudioDeckUI();
+    bindPrismHover(wrap);
   }
 
   // 5d. Live Stage Gallery Strip + Fullscreen Lightbox

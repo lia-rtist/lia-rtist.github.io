@@ -120,9 +120,10 @@ window.LIA_I18N = {
     formFallback: "Opening your email app with your inquiry pre-filled...",
     formDirectMail: "Or open in email app directly ↗",
 
-    // Optional Quick Vocal Player & Live Moments
-    audioKicker: "✦ QUICK VOCAL PREVIEW",
-    audioTitle: "Listen in 30 Seconds",
+    // Studio Vocal & Mixing Player & Live Moments
+    audioKicker: "✦ VOCAL & MIXING SHOWCASE",
+    audioTitle: "Singing, Harmonies & Studio Mixing",
+    audioSub: "Full independent vocal production — lead singing, layered harmonies, and broadcast-ready vocal mixing produced in-house by Lía.",
     liveMomentsKicker: "✦ LIVE STAGE MOMENTS",
 
     // Digital Artist Hub (/links)
@@ -260,9 +261,10 @@ window.LIA_I18N = {
     formFallback: "Abriendo tu correo con el mensaje prellenado...",
     formDirectMail: "O abrir directamente en tu app de correo ↗",
 
-    // Optional Quick Vocal Player & Live Moments
-    audioKicker: "✦ MUESTRA VOCAL RÁPIDA",
-    audioTitle: "Escucha en 30 segundos",
+    // Studio Vocal & Mixing Player & Live Moments
+    audioKicker: "✦ MUESTRA DE VOZ Y MEZCLA",
+    audioTitle: "Interpretación Vocal, Armonías y Mezcla",
+    audioSub: "Producción vocal 100% independiente: voz principal, armonías en capas y mezcla vocal de estudio realizadas íntegramente por Lía.",
     liveMomentsKicker: "✦ MOMENTOS EN ESCENARIO",
 
     // Digital Artist Hub (/links)

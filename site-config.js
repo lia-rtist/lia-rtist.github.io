@@ -102,10 +102,23 @@ window.LIA_CONFIG = {
   ],
 
   /**
-   * Optional Quick Vocal Audio Clips (drop 20–30s MP3 files into assets/audio/ to activate the built-in player!)
-   * Example entry: { titleEn: "Anisong Vocal Sample", titleEs: "Muestra Vocal Anisong", tag: "LIVE VOCAL", src: "assets/audio/anisong.mp3" }
+   * Vocal & Mixing Audio Showcase (auto-activates the studio player in #media)
+   * Add more entries anytime to showcase additional covers, harmonies, or studio mixes.
    */
-  audioSamples: [],
+  audioSamples: [
+    {
+      tagEn: "VOCALS · HARMONIES · STUDIO MIX",
+      tagEs: "VOZ · ARMONÍAS · MEZCLA DE ESTUDIO",
+      titleEn: "J-Pop / Anisong Vocal & Mixing Showcase",
+      titleEs: "Muestra Vocal y de Mezcla (J-Pop / Anisong)",
+      creditEn: "Lead vocals, layered harmonies & full studio vocal mixing by Lía",
+      creditEs: "Voz principal, armonías vocales y mezcla de estudio por Lía",
+      badgesEn: ["Lead & Harmonies", "In-House Vocal Mix", "320 kbps Studio Audio"],
+      badgesEs: ["Voz y Armonías", "Mezcla de Estudio", "Audio 320 kbps"],
+      duration: "4:20",
+      src: "assets/audio/lia-vocal-mix-showcase.mp3"
+    }
+  ],
 
   /**
    * Live Stage Photo Strip in Stage Archive (click any photo to expand in full lightbox!)
