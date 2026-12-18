@@ -353,7 +353,10 @@
     if (!modal || !img) return;
     img.src = src;
     img.alt = caption || "Live Stage";
-    if (cap) setNoBreakText(cap, caption || "");
+    if (cap) {
+      cap.textContent = "";
+      cap.hidden = true;
+    }
     modal.hidden = false;
     document.body.style.overflow = "hidden";
   }
@@ -366,20 +369,18 @@
     if (!photos.length) { wrap.hidden = true; return; }
     wrap.hidden = false;
     grid.innerHTML = photos.map((p, idx) => {
-      const cap = (currentLang === "es" ? p.captionEs : p.captionEn) || "Live Stage";
+      const alt = (currentLang === "es" ? p.captionEs : p.captionEn) || "Live Stage";
       const pos = p.pos || "center 20%";
-      return `<button type="button" class="live-moment-tile" data-live-idx="${idx}" aria-label="${cap}">
-        <img src="${p.src}" alt="${cap}" style="object-position:${pos};" loading="lazy" />
-        <span class="live-moment-cap">${cap}</span>
+      return `<button type="button" class="live-moment-tile" data-live-idx="${idx}" aria-label="${alt}">
+        <img src="${p.src}" alt="${alt}" style="object-position:${pos};" loading="lazy" />
       </button>`;
     }).join("");
-    grid.querySelectorAll(".live-moment-cap").forEach(el => setNoBreakText(el, el.textContent));
     grid.querySelectorAll("[data-live-idx]").forEach(btn => {
       btn.addEventListener("click", () => {
         const p = photos[Number(btn.dataset.liveIdx)];
         if (!p) return;
-        const cap = (currentLang === "es" ? p.captionEs : p.captionEn) || "";
-        openLightbox(p.src, cap);
+        const alt = (currentLang === "es" ? p.captionEs : p.captionEn) || "";
+        openLightbox(p.src, alt);
       });
     });
   }
