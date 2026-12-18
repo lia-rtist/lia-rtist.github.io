@@ -1642,6 +1642,7 @@ body.biolink-body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
   transition: transform 0.35s ease;
 }
 
@@ -1716,28 +1717,100 @@ body.biolink-body {
 }
 
 .live-gallery-strip {
-  margin-top: 34px;
+  margin-top: 44px;
 }
 
 .live-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  margin-top: 14px;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .live-gallery-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 .live-moment-tile {
   position: relative;
-  aspect-ratio: 4 / 3;
-  border-radius: 18px;
+  aspect-ratio: 3 / 4;
+  border-radius: 20px;
   overflow: hidden;
-  border: 1px solid var(--line-subtle);
+  border: 1px solid rgba(121, 229, 203, 0.28);
+  background: #071426;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.live-moment-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--pearl-aqua);
+  box-shadow: 0 18px 40px rgba(2, 7, 16, 0.65), 0 0 24px rgba(121, 229, 203, 0.16);
 }
 
 .live-moment-tile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.live-moment-tile:hover img { transform: scale(1.04); }
+
+.live-moment-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 14px 12px;
+  background: linear-gradient(180deg, transparent 0%, rgba(4, 11, 22, 0.88) 100%);
+  color: #EAF7FF;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  line-height: 1.3;
+}
+
+.lightbox-card {
+  position: relative;
+  max-width: min(860px, 94vw);
+  max-height: 90vh;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #061224;
+  border: 1px solid rgba(121, 229, 203, 0.45);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.82);
+  display: flex;
+  flex-direction: column;
+}
+
+.lightbox-card img {
+  max-height: 78vh;
+  max-width: 92vw;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+}
+
+.lightbox-caption {
+  padding: 13px 20px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--pearl-aqua);
+  text-align: center;
+  border-top: 1px solid var(--line-subtle);
 }
 
 /* ==================== BOOKING FORM MODAL & QR MODAL ==================== */

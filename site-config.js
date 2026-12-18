@@ -88,14 +88,14 @@ window.LIA_CONFIG = {
     {
       type: "reel",
       url: "https://www.instagram.com/reel/C-3qL36vOR3/",
-      thumbnail: "", // Optional: drop a still frame into assets/photos/ (e.g. "assets/photos/reel-acoustic.jpg")
+      thumbnail: "assets/photos/reel-acoustic.jpg",
       titleKey: "vidAcousticTitle",
       tagKey: "vidAcousticTag"
     },
     {
       type: "reel",
       url: "https://www.instagram.com/reel/DFnXgQ3xdZ9/",
-      thumbnail: "", // Optional: drop a still frame into assets/photos/ (e.g. "assets/photos/reel-citypop.jpg")
+      thumbnail: "assets/photos/reel-citypop.jpg",
       titleKey: "vidCitypopTitle",
       tagKey: "vidCitypopTag"
     }
@@ -108,8 +108,32 @@ window.LIA_CONFIG = {
   audioSamples: [],
 
   /**
-   * Optional Live Stage Photo Strip (drop live performance photos into assets/photos/ to show them in Stage Archive!)
-   * Example entry: { src: "assets/photos/live-1.jpg", captionEn: "Live Convention Stage", captionEs: "Escenario en Vivo" }
+   * Live Stage Photo Strip in Stage Archive (click any photo to expand in full lightbox!)
    */
-  liveGallery: []
+  liveGallery: [
+    {
+      src: "assets/photos/live-kibatsu.jpg",
+      pos: "center 22%",
+      captionEn: "Kibatsu Melody · Convention Stage",
+      captionEs: "Kibatsu Melody · Escenario de Convención"
+    },
+    {
+      src: "assets/photos/live-idol.jpg",
+      pos: "center 26%",
+      captionEn: "Idol Live Stage Performance",
+      captionEs: "Presentación Idol en Vivo"
+    },
+    {
+      src: "assets/photos/live-acoustic.jpg",
+      pos: "center 20%",
+      captionEn: "Acoustic Ukulele Live Session",
+      captionEs: "Sesión Acústica en Vivo con Ukelele"
+    },
+    {
+      src: "assets/photos/live-solo.jpg",
+      pos: "center 24%",
+      captionEn: "Solo Mainstage · LED Backdrop",
+      captionEs: "Show Solista · Escenario Principal"
+    }
+  ]
 };

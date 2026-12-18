@@ -335,7 +335,29 @@
     audioEl.onended = () => { playingAudioIdx = -1; renderAudioPlayer(); };
   }
 
-  // 5d. Optional Live Stage Gallery Strip (auto-shows when liveGallery has photos)
+  // 5d. Live Stage Gallery Strip + Fullscreen Lightbox
+  function initLightbox() {
+    const modal = document.getElementById("lightbox-modal");
+    const closeBtn = document.getElementById("btn-close-lightbox");
+    if (!modal) return;
+    const close = () => { modal.hidden = true; document.body.style.overflow = ""; };
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    modal.addEventListener("click", e => { if (e.target === modal) close(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) close(); });
+  }
+
+  function openLightbox(src, caption) {
+    const modal = document.getElementById("lightbox-modal");
+    const img = document.getElementById("lightbox-img");
+    const cap = document.getElementById("lightbox-caption");
+    if (!modal || !img) return;
+    img.src = src;
+    img.alt = caption || "Live Stage";
+    if (cap) setNoBreakText(cap, caption || "");
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
   function renderLiveGallery() {
     const wrap = document.getElementById("live-gallery-wrap");
     const grid = document.getElementById("live-gallery-grid");
@@ -343,10 +365,23 @@
     const photos = Array.isArray(cfg.liveGallery) ? cfg.liveGallery : [];
     if (!photos.length) { wrap.hidden = true; return; }
     wrap.hidden = false;
-    grid.innerHTML = photos.map(p => {
+    grid.innerHTML = photos.map((p, idx) => {
       const cap = (currentLang === "es" ? p.captionEs : p.captionEn) || "Live Stage";
-      return `<div class="live-moment-tile"><img src="${p.src}" alt="${cap}" loading="lazy" /></div>`;
+      const pos = p.pos || "center 20%";
+      return `<button type="button" class="live-moment-tile" data-live-idx="${idx}" aria-label="${cap}">
+        <img src="${p.src}" alt="${cap}" style="object-position:${pos};" loading="lazy" />
+        <span class="live-moment-cap">${cap}</span>
+      </button>`;
     }).join("");
+    grid.querySelectorAll(".live-moment-cap").forEach(el => setNoBreakText(el, el.textContent));
+    grid.querySelectorAll("[data-live-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = photos[Number(btn.dataset.liveIdx)];
+        if (!p) return;
+        const cap = (currentLang === "es" ? p.captionEs : p.captionEn) || "";
+        openLightbox(p.src, cap);
+      });
+    });
   }
 
   // 6. Mobile Navigation Drawer
@@ -551,6 +586,7 @@
   applyLanguage(currentLang);
   initMobileNav();
   initBookingModal();
+  initLightbox();
   initQrModal();
   bindPrismHover();
   initScrollReveal();
