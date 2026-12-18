@@ -1,7 +1,7 @@
 /**
  * Lía (@lia_rtist) — Website Configuration
  * Edit this single file anytime to update your booking email, social links,
- * featured YouTube performance videos, or temporary tour announcements!
+ * featured performance videos, or temporary tour announcements!
  */
 window.LIA_CONFIG = {
   artistName: "Lía",
@@ -11,42 +11,43 @@ window.LIA_CONFIG = {
   /**
    * Temporary Tour / Guest Window Announcement
    * - Set `enabled: false` to hide immediately at any time.
-   * - `autoHideAfter` (YYYY-MM-DD) automatically hides all temporary tour badges
-   *   and conditions on that date, leaving your evergreen portfolio intact.
+   * - `autoHideAfter` (YYYY-MM-DD) automatically hides all temporary Germany / July 2027
+   *   notices on that date, leaving your evergreen Chile & international portfolio intact.
    */
   activeTour: {
     enabled: true,
     autoHideAfter: "2027-08-01",
-    baseTag: "BASE: LÜNEBURG, DE",
     en: {
-      chip: "Europe Tour · July 2027",
-      shortChip: "EUROPE 2027",
-      passKicker: "NOW BOOKING · EUROPE 2027",
-      passRoute: "Santiago, Chile → Lüneburg, Germany · July 2027",
-      spotlightEyebrow: "✦ SPECIAL TOUR WINDOW · JULY 2027",
-      spotlightTitle: "European Convention Availability",
-      spotlightSub: "Based in Lüneburg, Germany throughout July 2027 — transatlantic flights and base stay are already covered.",
-      cond1Title: "Tour Base (July 2027)",
-      cond1Desc: "Lüneburg, Germany — transatlantic flights and base accommodation are already fully covered.",
-      cond2Title: "Event Requirements",
-      cond2Desc: "Intra-European travel (from Lüneburg / Hamburg) and on-site catering during event days.",
+      baseTag: "CHILE (→ JUNE) · LÜNEBURG, DE (JULY 2027)",
+      chip: "Chile Now · Europe July 2027",
+      shortChip: "CHILE · EUROPE JULY 2027",
+      passKicker: "NOW BOOKING · CHILE & EUROPE",
+      passRoute: "Chile (through late June) · Lüneburg, DE (July 2027)",
+      spotlightEyebrow: "✦ 2027 BOOKING SCHEDULE",
+      spotlightTitle: "Available in Chile (Through Late June) & Europe (July 2027)",
+      spotlightSub: "Currently booking events across Chile before departing for Germany at the end of June 2027. Throughout July 2027, I will be based in Lüneburg, Germany with transatlantic flights and base stay already covered.",
+      cond1Title: "Chile (Now – Late June 2027)",
+      cond1Desc: "Available for conventions, anime & pop-culture events, live shows, and bilingual MC hosting across Chile.",
+      cond2Title: "Europe Base (July 2027)",
+      cond2Desc: "Based in Lüneburg, Germany — transatlantic flights & base stay covered; only intra-European travel and event catering needed.",
       cond3Title: "Accommodation",
-      cond3Desc: "Only required for multi-day convention appearances or late-night show departures."
+      cond3Desc: "Only required for out-of-region events, multi-day conventions, or late-night show departures."
     },
     es: {
-      chip: "Gira Europa · Julio 2027",
-      shortChip: "EUROPA 2027",
-      passKicker: "BOOKING ABIERTO · EUROPA 2027",
-      passRoute: "Santiago, Chile → Lüneburg, Alemania · Julio 2027",
-      spotlightEyebrow: "✦ VENTANA ESPECIAL DE GIRA · JULIO 2027",
-      spotlightTitle: "Disponibilidad para Convenciones en Europa",
-      spotlightSub: "Con base en Lüneburg, Alemania durante julio 2027 — vuelos transatlánticos y estadía base ya cubiertos.",
-      cond1Title: "Base (Julio 2027)",
-      cond1Desc: "Lüneburg, Alemania — vuelos transatlánticos y alojamiento base ya se encuentran cubiertos.",
-      cond2Title: "Requisitos del Evento",
-      cond2Desc: "Traslado intraeuropeo (desde Lüneburg / Hamburgo) y catering durante los días del evento.",
+      baseTag: "CHILE (→ JUNIO) · LÜNEBURG, DE (JULIO 2027)",
+      chip: "Chile Ahora · Europa Julio 2027",
+      shortChip: "CHILE · EUROPA JULIO 2027",
+      passKicker: "BOOKING ABIERTO · CHILE Y EUROPA",
+      passRoute: "Chile (hasta fines de junio) · Lüneburg, DE (Julio 2027)",
+      spotlightEyebrow: "✦ AGENDA DE BOOKING 2027",
+      spotlightTitle: "Disponible en Chile (Hasta Fines de Junio) y Europa (Julio 2027)",
+      spotlightSub: "Actualmente disponible para cualquier evento o convención en Chile antes de mi viaje a Alemania a fines de junio de 2027. Durante julio de 2027 tendré base en Lüneburg, Alemania con vuelos transatlánticos y estadía base ya cubiertos.",
+      cond1Title: "Chile (Ahora – Fines de Junio 2027)",
+      cond1Desc: "Disponible para convenciones, eventos de anime y cultura pop, shows en vivo y conducción bilingüe en Chile.",
+      cond2Title: "Base Europa (Julio 2027)",
+      cond2Desc: "Base en Lüneburg, Alemania — vuelos transatlánticos y estadía base cubiertos; solo traslado intraeuropeo y catering.",
       cond3Title: "Alojamiento",
-      cond3Desc: "Solo requerido para eventos de varios días o salidas nocturnas tarde."
+      cond3Desc: "Solo requerido para eventos fuera de región, convenciones de varios días o salidas nocturnas tarde."
     }
   },
 
@@ -68,21 +69,29 @@ window.LIA_CONFIG = {
   },
 
   /**
-   * Featured Performance Videos (Portfolio Media Section)
-   * Paste any 11-character YouTube Video ID into `youtubeId` to embed directly on the page.
+   * Showcased Performance Videos (ONLY these 3 videos are displayed)
+   * - type: "youtube" renders a live playable embed directly on the page
+   * - type: "reel" renders a branded Pearl Aqua Instagram Reel showcase card
    */
   videos: [
     {
-      youtubeId: "",
-      titleKey: "vid1Title",
-      tagKey: "vid1Tag",
-      fallbackUrl: "https://youtube.com/@lia_rtist"
+      type: "youtube",
+      youtubeId: "Eacumfte8G8",
+      url: "https://youtu.be/Eacumfte8G8?si=2xqeqMay5Bft5Zdg",
+      titleKey: "vidKpopTitle",
+      tagKey: "vidKpopTag"
     },
     {
-      youtubeId: "",
-      titleKey: "vid2Title",
-      tagKey: "vid2Tag",
-      fallbackUrl: "https://youtube.com/@lia_rtist"
+      type: "reel",
+      url: "https://www.instagram.com/reel/C-3qL36vOR3/",
+      titleKey: "vidAcousticTitle",
+      tagKey: "vidAcousticTag"
+    },
+    {
+      type: "reel",
+      url: "https://www.instagram.com/reel/DFnXgQ3xdZ9/",
+      titleKey: "vidCitypopTitle",
+      tagKey: "vidCitypopTag"
     }
   ]
 };

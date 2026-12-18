@@ -210,38 +210,53 @@
     });
   });
 
-  // 5. Featured Performance Video Cards (auto-embeds YouTube when ID is provided in site-config.js)
+  // 5. Featured Performance Video Cards (Playable YouTube embed + Branded Instagram Reel showcase cards)
   function renderVideos() {
     const grid = document.getElementById("video-pair");
     if (!grid || !cfg.videos) return;
     const strings = dict[currentLang] || dict.en;
-    grid.innerHTML = cfg.videos.map(v => {
-      const title = strings[v.titleKey] || "Live Performance";
-      const tag = strings[v.tagKey] || "@LIA_RTIST";
-      const cta = strings.vidWatchCta || "Watch on YouTube ↗";
-      if (v.youtubeId && v.youtubeId.trim()) {
-        const id = v.youtubeId.trim();
-        return `<div class="video-card">
-          <div class="video-embed-box">
-            <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <div class="video-meta">
+    const ytItems = cfg.videos.filter(v => v.type === "youtube" && v.youtubeId);
+    const reelItems = cfg.videos.filter(v => v.type === "reel" && v.url);
+
+    const ytHtml = ytItems.map(v => {
+      const id = v.youtubeId.trim();
+      const title = strings[v.titleKey] || "K-Pop Vocal Cover";
+      const tag = strings[v.tagKey] || "YOUTUBE";
+      const cta = strings.vidWatchYtCta || "Watch on YouTube ↗";
+      const href = v.url || `https://youtu.be/${encodeURIComponent(id)}`;
+      return `<div class="yt-featured-card">
+        <div class="yt-frame-wrap">
+          <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="yt-meta-bar">
+          <div>
             <div class="video-tag">${tag}</div>
             <h4 class="video-title">${title}</h4>
           </div>
-        </div>`;
-      }
-      return `<a class="video-card" href="${v.fallbackUrl || 'https://youtube.com/@lia_rtist'}" target="_blank" rel="noopener">
-        <div class="video-embed-box">
-          <div class="play-orb">▶</div>
+          <a href="${href}" target="_blank" rel="noopener" class="video-cta-mini">${cta}</a>
         </div>
-        <div class="video-meta">
-          <div class="video-tag">${tag}</div>
-          <h4 class="video-title">${title}</h4>
-          <span class="video-cta-mini">${cta}</span>
-        </div>
-      </a>`;
+      </div>`;
     }).join("");
+
+    const igSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`;
+    const reelsHtml = reelItems.length ? `<div class="reels-pair">${reelItems.map(v => {
+      const title = strings[v.titleKey] || "Live Reel";
+      const tag = strings[v.tagKey] || "IG REEL";
+      const cta = strings.vidWatchReelCta || "Watch Reel on Instagram ↗";
+      return `<a class="reel-card" href="${v.url}" target="_blank" rel="noopener">
+        <div class="reel-top">
+          <span class="reel-badge">${igSvg}<span>${tag}</span></span>
+          <span class="reel-play-mini" aria-hidden="true">▶</span>
+        </div>
+        <div>
+          <h4 class="video-title">${title}</h4>
+        </div>
+        <span class="video-cta-mini">${cta}</span>
+      </a>`;
+    }).join("")}</div>` : "";
+
+    grid.innerHTML = ytHtml + reelsHtml;
+    grid.querySelectorAll(".video-tag, .video-title").forEach(el => setNoBreakText(el, el.textContent));
   }
 
   // 6. Subtle Pearl Aqua Ambient Starfield
