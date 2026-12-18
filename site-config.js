@@ -109,8 +109,8 @@ window.LIA_CONFIG = {
     {
       tagEn: "VOCALS · HARMONIES · STUDIO MIX",
       tagEs: "VOZ · ARMONÍAS · MEZCLA DE ESTUDIO",
-      titleEn: "J-Pop / Anisong Vocal & Mixing Showcase",
-      titleEs: "Muestra Vocal y de Mezcla (J-Pop / Anisong)",
+      titleEn: "Our Christmas Song — Poppin' Party",
+      titleEs: "Our Christmas Song — Poppin' Party",
       creditEn: "Lead vocals, layered harmonies & full studio vocal mixing by Lía",
       creditEs: "Voz principal, armonías vocales y mezcla de estudio por Lía",
       badgesEn: ["Lead & Harmonies", "In-House Vocal Mix", "320 kbps Studio Audio"],
