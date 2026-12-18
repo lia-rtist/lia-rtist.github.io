@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="stylesheet" href="css/style.css?v=7" />
 </head>
 <body>
   <div class="stage-aurora" aria-hidden="true"></div>
@@ -243,8 +243,8 @@
         <h2 class="section-heading" data-i18n="mediaTitle">Concert Cue Sheet &amp; Media</h2>
 
         <div class="stage-showcase-grid">
-          <div class="cue-monitor">
-            <div>
+          <div class="media-left-col">
+            <div class="cue-monitor">
               <div class="cue-header">
                 <span class="cue-status" data-i18n="setlistEyebrow">✦ SAMPLE SETLIST PROFILES</span>
                 <span class="handle-chip" style="font-size:10.5px;">4 SETS</span>
@@ -261,20 +261,20 @@
                 <p id="setlist-desc"></p>
                 <div id="setlist-tracks" class="setlist-tracks"></div>
               </div>
+
+              <div class="tech-bar">
+                <strong data-i18n="techTitle">Minimal Technical Setup Required</strong>
+                <span data-i18n="techDesc"></span>
+              </div>
             </div>
 
-            <div class="tech-bar">
-              <strong data-i18n="techTitle">Minimal Technical Setup Required</strong>
-              <span data-i18n="techDesc"></span>
+            <div class="vocal-banner prism-hover" data-reveal>
+              <h3 data-i18n="mediaStyleTitle">Vocal Style &amp; Stage Dynamics</h3>
+              <p data-i18n="mediaStyleDesc"></p>
             </div>
           </div>
 
           <div id="video-pair" class="video-stack"></div>
-        </div>
-
-        <div class="vocal-banner prism-hover" data-reveal>
-          <h3 data-i18n="mediaStyleTitle">Vocal Style &amp; Stage Dynamics</h3>
-          <p data-i18n="mediaStyleDesc"></p>
         </div>
 
         <!-- Built-In Studio Vocal & Mixing Showcase Player (driven by audioSamples in site-config.js) -->
@@ -448,8 +448,8 @@
     </div>
   </div>
 
-  <script src="site-config.js?v=6"></script>
-  <script src="js/translations.js?v=6"></script>
-  <script src="js/app.js?v=6"></script>
+  <script src="site-config.js?v=7"></script>
+  <script src="js/translations.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>
