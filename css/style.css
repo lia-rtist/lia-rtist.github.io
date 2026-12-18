@@ -325,18 +325,15 @@ button { font-family: inherit; }
 }
 
 .hero-title {
-  margin: 0 0 16px;
-  padding-bottom: 0.14em;
+  margin: 0 0 22px;
   font-family: 'Outfit', sans-serif;
   font-size: clamp(36px, 4.9vw, 58px);
   font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
   text-wrap: balance;
-  background: linear-gradient(135deg, #FFFFFF 0%, #E7FDFA 52%, #7DD3FC 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #F4FFFC;
+  text-shadow: 0 4px 32px rgba(125, 211, 252, 0.24), 0 0 18px rgba(121, 229, 203, 0.14);
 }
 
 .hero-lead {
