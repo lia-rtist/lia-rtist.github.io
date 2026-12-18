@@ -74,8 +74,8 @@ window.LIA_CONFIG = {
 
   /**
    * Showcased Performance Videos (ONLY these 3 videos are displayed)
-   * - type: "youtube" renders a live playable embed directly on the page
-   * - type: "reel" renders a branded Pearl Aqua Instagram Reel showcase card
+   * - type: "youtube" renders a live playable YouTube embed
+   * - type: "reel" renders an embedded Instagram Reel player + direct Instagram link
    */
   videos: [
     {
@@ -104,7 +104,7 @@ window.LIA_CONFIG = {
   /**
    * Past Conventions & Live Stages (displayed in Stage Archive)
    */
-  conventions: [
+  pastConventions: [
     "AEX (Anime Expo)",
     "Otagamer",
     "KoreaPop",

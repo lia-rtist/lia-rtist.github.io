@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://lia-rtist.github.io/" />
   <meta property="og:title" content="Lía (@lia_rtist) — Anisong, J-Pop &amp; K-Pop Vocalist" />
   <meta property="og:description" content="Live concert stages, vocal covers, bilingual MC hosting &amp; international convention bookings." />
-  <meta property="og:image" content="https://lia-rtist.github.io/assets/brand/og-preview.png" />
+  <meta property="og:image" content="https://lia-rtist.github.io/assets/brand/og-preview.png?v=2" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#040B16" />
 
@@ -24,6 +24,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css?v=10" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Lía",
+    "alternateName": "@lia_rtist",
+    "url": "https://lia-rtist.github.io/",
+    "image": "https://lia-rtist.github.io/assets/brand/og-preview.png",
+    "jobTitle": "Anisong, J-Pop & K-Pop Live Vocalist",
+    "homeLocation": {
+      "@type": "Place",
+      "name": "Santiago, Chile"
+    },
+    "sameAs": [
+      "https://youtube.com/@lia_rtist",
+      "https://instagram.com/lia_rtist",
+      "https://tiktok.com/@lia_rtist",
+      "https://x.com/lia_rtist"
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="stage-aurora" aria-hidden="true"></div>
@@ -228,11 +249,13 @@
           </div>
         </div>
 
-        <!-- Past Conventions & Live Stages Credibility Strip -->
-        <div id="conventions-wrap" class="conventions-strip prism-hover" data-reveal>
-          <div class="kicker" style="margin-bottom:12px;" data-i18n="conventionsKicker">✦ FEATURED CONVENTIONS &amp; STAGES</div>
-          <div id="conventions-pills" class="conventions-pills"></div>
-          <p class="conventions-note" data-i18n="conventionsNote"></p>
+        <!-- Selected Conventions & Past Live Stages (driven by pastConventions in site-config.js) -->
+        <div id="conventions-wrap" class="conventions-strip" hidden data-reveal>
+          <div class="conventions-top">
+            <div class="kicker" style="margin-bottom:0;" data-i18n="conventionsKicker">✦ SELECTED CONVENTIONS &amp; STAGES</div>
+            <p class="conventions-note" data-i18n="conventionsNote"></p>
+          </div>
+          <div id="conventions-list" class="conventions-pills"></div>
         </div>
 
         <!-- Optional Live Stage Moments Strip (auto-appears when liveGallery has photos in site-config.js) -->
@@ -268,11 +291,11 @@
               <div id="setlist-tracks" class="setlist-tracks"></div>
             </div>
 
-            <div class="stage-specs-strip" aria-label="Stage specifications">
-              <span class="stage-spec-chip" data-i18n="spec1">1 Solo Performer</span>
-              <span class="stage-spec-chip" data-i18n="spec2">20–60 Min Sets</span>
-              <span class="stage-spec-chip" data-i18n="spec3">1 Handheld Mic + Playback</span>
-              <span class="stage-spec-chip" data-i18n="spec4">5-Min Changeover</span>
+            <div class="stage-specs-bar" aria-label="Stage specifications">
+              <span class="stage-spec-chip" data-i18n="specPerformer">1 Solo Performer</span>
+              <span class="stage-spec-chip" data-i18n="specLength">20–60 Min Flexible Sets</span>
+              <span class="stage-spec-chip" data-i18n="specAudio">1 Handheld Mic + Playback</span>
+              <span class="stage-spec-chip" data-i18n="specSetup">5-Min Changeover</span>
             </div>
 
             <div class="tech-bar">
@@ -282,7 +305,7 @@
           </div>
 
           <div class="media-right-col">
-            <div id="yt-showcase"></div>
+            <div id="video-yt-slot"></div>
             <div class="vocal-banner prism-hover" data-reveal>
               <h3 data-i18n="mediaStyleTitle">Vocal Style &amp; Stage Dynamics</h3>
               <p data-i18n="mediaStyleDesc"></p>
@@ -290,8 +313,11 @@
           </div>
         </div>
 
-        <!-- Embedded Live Instagram Reels Showcase -->
-        <div id="reels-showcase" class="reels-embed-grid" data-reveal></div>
+        <!-- Embedded Instagram Reels Showcase (full-width 2-column grid for clean native Reel playback) -->
+        <div id="reels-embed-wrap" class="reels-embed-section" hidden data-reveal>
+          <div class="kicker" style="margin-bottom:14px;" data-i18n="reelsKicker">✦ LIVE STAGE REELS</div>
+          <div id="reels-embed-grid" class="reels-embed-grid"></div>
+        </div>
 
         <!-- Built-In Studio Vocal & Mixing Showcase Player (driven by audioSamples in site-config.js) -->
         <div id="vocal-player-wrap" class="vocal-player-box prism-hover" hidden data-reveal>

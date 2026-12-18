@@ -131,7 +131,7 @@
     applyTourState(lang);
     // Update active setlist panel text
     renderActiveSetlist();
-    // Update video cards, conventions, optional audio player & optional live gallery
+    // Update video cards, past conventions, audio player & live gallery
     renderVideos();
     renderConventions();
     renderAudioPlayer();
@@ -227,81 +227,114 @@
     });
   });
 
-  // 5. Featured Performance Video Cards (Playable YouTube embed + Playable Instagram Reel embeds)
+  // 5. Featured Performance Videos (Playable YouTube embed + Embedded Instagram Reels)
+  let videosMounted = false;
   function extractReelCode(v) {
-    if (v.reelCode && v.reelCode.trim()) return v.reelCode.trim();
+    if (v.reelCode) return v.reelCode.trim();
     const m = String(v.url || "").match(/\/reel\/([^/?#]+)/i);
     return m ? m[1] : "";
   }
 
   function renderVideos() {
-    const ytHost = document.getElementById("yt-showcase");
-    const reelsHost = document.getElementById("reels-showcase");
-    if ((!ytHost && !reelsHost) || !cfg.videos) return;
+    const ytSlot = document.getElementById("video-yt-slot");
+    const reelsWrap = document.getElementById("reels-embed-wrap");
+    const reelsGrid = document.getElementById("reels-embed-grid");
+    if (!cfg.videos) return;
     const strings = dict[currentLang] || dict.en;
     const ytItems = cfg.videos.filter(v => v.type === "youtube" && v.youtubeId);
     const reelItems = cfg.videos.filter(v => v.type === "reel" && v.url);
 
-    const ytHtml = ytItems.map(v => {
-      const id = v.youtubeId.trim();
-      const title = strings[v.titleKey] || "K-Pop Vocal Cover";
-      const tag = strings[v.tagKey] || "YOUTUBE";
-      const cta = strings.vidWatchYtCta || "Watch on YouTube ↗";
-      const href = v.url || `https://youtu.be/${encodeURIComponent(id)}`;
-      return `<div class="yt-featured-card">
-        <div class="yt-frame-wrap">
-          <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="yt-meta-bar">
-          <div>
-            <div class="video-tag">${tag}</div>
-            <h4 class="video-title">${title}</h4>
-          </div>
-          <a href="${href}" target="_blank" rel="noopener" class="video-cta-mini">${cta}</a>
-        </div>
-      </div>`;
-    }).join("");
+    if (!videosMounted) {
+      videosMounted = true;
+      if (ytSlot) {
+        ytSlot.innerHTML = ytItems.map((v, i) => {
+          const id = v.youtubeId.trim();
+          const href = v.url || `https://youtu.be/${encodeURIComponent(id)}`;
+          return `<div class="yt-featured-card" data-yt-idx="${i}">
+            <div class="yt-frame-wrap">
+              <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="YouTube performance" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="yt-meta-bar">
+              <div>
+                <div class="video-tag" data-vid-tag></div>
+                <h4 class="video-title" data-vid-title></h4>
+              </div>
+              <a href="${href}" target="_blank" rel="noopener" class="video-cta-mini" data-vid-cta></a>
+            </div>
+          </div>`;
+        }).join("");
+      }
 
-    const igSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`;
-    const reelsHtml = reelItems.map(v => {
-      const code = extractReelCode(v);
-      const title = strings[v.titleKey] || "Live Reel";
-      const tag = strings[v.tagKey] || "IG REEL";
-      const cta = strings.vidWatchReelCta || "Watch Reel on Instagram ↗";
-      return `<div class="reel-embed-card">
-        <div class="reel-iframe-wrap">
-          <iframe src="https://www.instagram.com/reel/${encodeURIComponent(code)}/embed/" title="${title}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="yt-meta-bar">
-          <div>
-            <div class="reel-badge" style="margin-bottom:4px;">${igSvg}<span>${tag}</span></div>
-            <h4 class="video-title">${title}</h4>
-          </div>
-          <a href="${v.url}" target="_blank" rel="noopener" class="video-cta-mini">${cta}</a>
-        </div>
-      </div>`;
-    }).join("");
-
-    if (ytHost) {
-      ytHost.innerHTML = ytHtml;
-      ytHost.querySelectorAll(".video-tag, .video-title").forEach(el => setNoBreakText(el, el.textContent));
+      if (reelsWrap && reelsGrid) {
+        if (!reelItems.length) {
+          reelsWrap.hidden = true;
+        } else {
+          reelsWrap.hidden = false;
+          const igSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`;
+          reelsGrid.innerHTML = reelItems.map((v, i) => {
+            const code = extractReelCode(v);
+            const embedSrc = code ? `https://www.instagram.com/reel/${encodeURIComponent(code)}/embed/` : "";
+            return `<div class="reel-embed-card prism-hover" data-reel-idx="${i}">
+              <div class="reel-embed-head">
+                <div>
+                  <div class="reel-badge">${igSvg}<span data-reel-tag></span></div>
+                  <h4 class="video-title" style="margin-top:4px;" data-reel-title></h4>
+                </div>
+                <a href="${v.url}" target="_blank" rel="noopener" class="video-cta-mini" data-reel-cta></a>
+              </div>
+              ${embedSrc ? `<div class="reel-iframe-frame">
+                <iframe src="${embedSrc}" title="Instagram Reel" loading="lazy" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+              </div>` : ""}
+            </div>`;
+          }).join("");
+          bindPrismHover(reelsGrid);
+        }
+      }
     }
-    if (reelsHost) {
-      reelsHost.innerHTML = reelsHtml;
-      reelsHost.querySelectorAll(".reel-badge span, .video-title").forEach(el => setNoBreakText(el, el.textContent));
+
+    // Update bilingual labels in-place without reloading embedded players
+    if (ytSlot) {
+      ytItems.forEach((v, i) => {
+        const card = ytSlot.querySelector(`[data-yt-idx="${i}"]`);
+        if (!card) return;
+        const title = strings[v.titleKey] || "K-Pop Vocal Cover";
+        const tag = strings[v.tagKey] || "YOUTUBE";
+        const cta = strings.vidWatchYtCta || "Watch on YouTube ↗";
+        const tagEl = card.querySelector("[data-vid-tag]");
+        const titleEl = card.querySelector("[data-vid-title]");
+        const ctaEl = card.querySelector("[data-vid-cta]");
+        if (tagEl) setNoBreakText(tagEl, tag);
+        if (titleEl) setNoBreakText(titleEl, title);
+        if (ctaEl) ctaEl.textContent = cta;
+      });
+    }
+
+    if (reelsGrid) {
+      reelItems.forEach((v, i) => {
+        const card = reelsGrid.querySelector(`[data-reel-idx="${i}"]`);
+        if (!card) return;
+        const title = strings[v.titleKey] || "Live Reel";
+        const tag = strings[v.tagKey] || "IG REEL";
+        const cta = strings.vidWatchReelCta || "Watch Reel on Instagram ↗";
+        const tagEl = card.querySelector("[data-reel-tag]");
+        const titleEl = card.querySelector("[data-reel-title]");
+        const ctaEl = card.querySelector("[data-reel-cta]");
+        if (tagEl) setNoBreakText(tagEl, tag);
+        if (titleEl) setNoBreakText(titleEl, title);
+        if (ctaEl) ctaEl.textContent = cta;
+      });
     }
   }
 
-  // 5a. Render Featured Past Conventions Strip
+  // 5a. Render Selected Conventions & Stages Credibility Strip
   function renderConventions() {
     const wrap = document.getElementById("conventions-wrap");
-    const list = document.getElementById("conventions-pills");
+    const list = document.getElementById("conventions-list");
     if (!wrap || !list) return;
-    const items = Array.isArray(cfg.conventions) ? cfg.conventions : [];
+    const items = Array.isArray(cfg.pastConventions) ? cfg.pastConventions : [];
     if (!items.length) { wrap.hidden = true; return; }
     wrap.hidden = false;
-    list.innerHTML = items.map(name => `<span class="conv-pill">${name}</span>`).join("");
-    list.querySelectorAll(".conv-pill").forEach(el => setNoBreakText(el, el.textContent));
+    list.innerHTML = items.map(name => `<span class="convention-pill"><span class="conv-star" aria-hidden="true">✦</span><span>${name}</span></span>`).join("");
   }
 
   // 5b. Sync Latest YouTube Cover Card on /links automatically with site-config.js

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lia-rtist.github.io/sitemap.xml
