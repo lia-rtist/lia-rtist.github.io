@@ -106,7 +106,14 @@
     const strings = dict[lang];
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const key = el.getAttribute("data-i18n");
-      if (strings[key] !== undefined) setNoBreakText(el, strings[key]);
+      if (strings[key] !== undefined) {
+        if (el.tagName === "OPTION") el.textContent = strings[key];
+        else setNoBreakText(el, strings[key]);
+      }
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+      const key = el.getAttribute("data-i18n-ph");
+      if (strings[key] !== undefined) el.setAttribute("placeholder", strings[key]);
     });
 
     document.querySelectorAll(".lang-btn").forEach(btn => {
@@ -117,8 +124,10 @@
     applyTourState(lang);
     // Update active setlist panel text
     renderActiveSetlist();
-    // Update video cards if present
+    // Update video cards, optional audio player & optional live gallery
     renderVideos();
+    renderAudioPlayer();
+    renderLiveGallery();
   }
 
   document.querySelectorAll(".lang-btn").forEach(btn => {
@@ -243,13 +252,30 @@
       const title = strings[v.titleKey] || "Live Reel";
       const tag = strings[v.tagKey] || "IG REEL";
       const cta = strings.vidWatchReelCta || "Watch Reel on Instagram ↗";
-      return `<a class="reel-card" href="${v.url}" target="_blank" rel="noopener">
+      if (v.thumbnail && v.thumbnail.trim()) {
+        return `<a class="reel-card has-thumb prism-hover" href="${v.url}" target="_blank" rel="noopener">
+          <div class="reel-thumb-wrap">
+            <img src="${v.thumbnail}" alt="${title}" loading="lazy" />
+            <div class="reel-thumb-scrim"></div>
+          </div>
+          <div class="reel-body">
+            <div class="reel-top">
+              <span class="reel-badge">${igSvg}<span>${tag}</span></span>
+              <span class="reel-play-mini" aria-hidden="true">▶</span>
+            </div>
+            <h4 class="video-title">${title}</h4>
+            <span class="video-cta-mini">${cta}</span>
+          </div>
+        </a>`;
+      }
+      return `<a class="reel-card prism-hover" href="${v.url}" target="_blank" rel="noopener">
         <div class="reel-top">
           <span class="reel-badge">${igSvg}<span>${tag}</span></span>
           <span class="reel-play-mini" aria-hidden="true">▶</span>
         </div>
-        <div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
           <h4 class="video-title">${title}</h4>
+          <span class="reel-eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </div>
         <span class="video-cta-mini">${cta}</span>
       </a>`;
@@ -257,6 +283,226 @@
 
     grid.innerHTML = ytHtml + reelsHtml;
     grid.querySelectorAll(".video-tag, .video-title").forEach(el => setNoBreakText(el, el.textContent));
+    bindPrismHover(grid);
+  }
+
+  // 5b. Sync Latest YouTube Cover Card on /links automatically with site-config.js
+  function syncLinksLatestYoutube() {
+    const card = document.getElementById("hub-yt-latest");
+    const img = document.getElementById("hub-yt-thumb-img");
+    if (!card || !cfg.videos) return;
+    const yt = cfg.videos.find(v => v.type === "youtube" && v.youtubeId);
+    if (!yt) { card.hidden = true; return; }
+    card.href = yt.url || `https://youtu.be/${encodeURIComponent(yt.youtubeId)}`;
+    if (img) img.src = `https://i.ytimg.com/vi/${encodeURIComponent(yt.youtubeId)}/hqdefault.jpg`;
+  }
+
+  // 5c. Optional Built-In Quick Vocal Audio Player (auto-shows when audioSamples has entries)
+  let playingAudioIdx = -1;
+  function renderAudioPlayer() {
+    const wrap = document.getElementById("vocal-player-wrap");
+    const list = document.getElementById("vocal-player-list");
+    const audioEl = document.getElementById("vocal-audio-el");
+    if (!wrap || !list || !audioEl) return;
+    const items = Array.isArray(cfg.audioSamples) ? cfg.audioSamples : [];
+    if (!items.length) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    list.innerHTML = items.map((item, idx) => {
+      const title = (currentLang === "es" ? item.titleEs : item.titleEn) || item.titleEn || "Vocal Sample";
+      const playing = playingAudioIdx === idx && !audioEl.paused;
+      return `<button type="button" class="audio-pill-btn${playing ? " playing" : ""}" data-audio-idx="${idx}">
+        <span class="reel-play-mini">${playing ? "❚❚" : "▶"}</span>
+        <span>
+          <span class="video-tag" style="display:block;margin-bottom:2px;">${item.tag || "VOCAL"}</span>
+          <strong style="font-size:13.5px;">${title}</strong>
+        </span>
+      </button>`;
+    }).join("");
+    list.querySelectorAll("[data-audio-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.audioIdx);
+        if (playingAudioIdx === idx && !audioEl.paused) {
+          audioEl.pause();
+          playingAudioIdx = -1;
+        } else {
+          playingAudioIdx = idx;
+          audioEl.src = items[idx].src;
+          audioEl.play().catch(() => {});
+        }
+        renderAudioPlayer();
+      });
+    });
+    audioEl.onended = () => { playingAudioIdx = -1; renderAudioPlayer(); };
+  }
+
+  // 5d. Optional Live Stage Gallery Strip (auto-shows when liveGallery has photos)
+  function renderLiveGallery() {
+    const wrap = document.getElementById("live-gallery-wrap");
+    const grid = document.getElementById("live-gallery-grid");
+    if (!wrap || !grid) return;
+    const photos = Array.isArray(cfg.liveGallery) ? cfg.liveGallery : [];
+    if (!photos.length) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    grid.innerHTML = photos.map(p => {
+      const cap = (currentLang === "es" ? p.captionEs : p.captionEn) || "Live Stage";
+      return `<div class="live-moment-tile"><img src="${p.src}" alt="${cap}" loading="lazy" /></div>`;
+    }).join("");
+  }
+
+  // 6. Mobile Navigation Drawer
+  function initMobileNav() {
+    const btn = document.getElementById("nav-menu-btn");
+    const drawer = document.getElementById("mobile-drawer");
+    if (!btn || !drawer) return;
+    const toggle = (forceOpen) => {
+      const open = forceOpen !== undefined ? forceOpen : drawer.hidden;
+      drawer.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    btn.addEventListener("click", () => toggle());
+    drawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => toggle(false)));
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !drawer.hidden) toggle(false); });
+  }
+
+  // 7. Booking Form Modal (direct AJAX to hello.liartist@gmail.com + mailto fallback)
+  function initBookingModal() {
+    const modal = document.getElementById("booking-modal");
+    const openBtn = document.getElementById("btn-open-booking");
+    const closeBtn = document.getElementById("btn-close-booking");
+    const form = document.getElementById("booking-form");
+    const statusEl = document.getElementById("bf-status");
+    const submitBtn = document.getElementById("bf-submit");
+    if (!modal || !openBtn || !form) return;
+
+    const setOpen = (show) => {
+      modal.hidden = !show;
+      document.body.style.overflow = show ? "hidden" : "";
+    };
+    openBtn.addEventListener("click", () => setOpen(true));
+    if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+    modal.addEventListener("click", e => { if (e.target === modal) setOpen(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) setOpen(false); });
+    if (new URLSearchParams(window.location.search).get("booking") === "1") setOpen(true);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const strings = dict[currentLang] || dict.en;
+      const fd = new FormData(form);
+      const payload = {
+        name: fd.get("name"),
+        email: fd.get("email"),
+        event_location: fd.get("event_location"),
+        tentative_date: fd.get("tentative_date") || "-",
+        inquiry_type: fd.get("inquiry_type"),
+        message: fd.get("message"),
+        _subject: `Booking Inquiry (${fd.get("inquiry_type")}) — ${fd.get("event_location")}`
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = strings.formSending || "Sending...";
+      statusEl.textContent = "";
+
+      const endpoint = cfg.bookingFormEndpoint;
+      if (endpoint) {
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            statusEl.textContent = strings.formSuccess || "Message sent!";
+            form.reset();
+            submitBtn.disabled = false;
+            submitBtn.textContent = strings.formSubmit || "Send Message";
+            return;
+          }
+        } catch (_) { /* Fall through to prefilled mailto */ }
+      }
+
+      // Graceful fallback: prefilled mailto so no inquiry is ever lost
+      statusEl.textContent = strings.formFallback || "Opening email app...";
+      const body = `Name: ${payload.name}\nEmail: ${payload.email}\nEvent / Location: ${payload.event_location}\nTentative Date: ${payload.tentative_date}\nType: ${payload.inquiry_type}\n\n${payload.message}`;
+      window.location.href = `mailto:${cfg.bookingEmail || "hello.liartist@gmail.com"}?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(body)}`;
+      submitBtn.disabled = false;
+      submitBtn.textContent = strings.formSubmit || "Send Message";
+    });
+  }
+
+  // 8. Instant QR Share Modal on /links
+  function initQrModal() {
+    const modal = document.getElementById("qr-modal");
+    const openBtn = document.getElementById("btn-open-qr");
+    const closeBtn = document.getElementById("btn-close-qr");
+    const closeBtn2 = document.getElementById("btn-close-qr-2");
+    const saveBtn = document.getElementById("btn-save-qr");
+    const canvas = document.getElementById("qr-canvas");
+    if (!modal || !openBtn || !canvas) return;
+
+    const targetUrl = cfg.siteLinksUrl || "https://lia-rtist.github.io/links/";
+    const setOpen = (show) => {
+      modal.hidden = !show;
+      document.body.style.overflow = show ? "hidden" : "";
+      if (show && window.LIA_QR) {
+        window.LIA_QR.render(canvas, targetUrl, "#071426", "#FFFFFF");
+      }
+    };
+    openBtn.addEventListener("click", () => setOpen(true));
+    if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+    if (closeBtn2) closeBtn2.addEventListener("click", () => setOpen(false));
+    modal.addEventListener("click", e => { if (e.target === modal) setOpen(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) setOpen(false); });
+    if (new URLSearchParams(window.location.search).get("qr") === "1") setOpen(true);
+    if (saveBtn) {
+      saveBtn.addEventListener("click", () => {
+        if (window.LIA_QR) window.LIA_QR.render(canvas, targetUrl, "#071426", "#FFFFFF");
+        const a = document.createElement("a");
+        a.download = "lia-rtist-links-qr.png";
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+      });
+    }
+  }
+
+  // 9. Prismatic Hover Spotlight + Gentle Scroll Reveal
+  function bindPrismHover(root = document) {
+    if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) return;
+    root.querySelectorAll(".prism-hover").forEach(card => {
+      if (card.dataset.prismBound) return;
+      card.dataset.prismBound = "1";
+      card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  function initScrollReveal() {
+    const els = document.querySelectorAll("[data-reveal]");
+    if (!els.length) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach(el => el.classList.add("is-visible"));
+      return;
+    }
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(el => el.classList.add("is-visible"));
+      return;
+    }
+    document.documentElement.classList.add("reveal-ready");
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+    els.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96) el.classList.add("is-visible");
+      else obs.observe(el);
+    });
   }
 
   // 6. Subtle Pearl Aqua Ambient Starfield
@@ -301,6 +547,12 @@
 
   wireLinks();
   initPhotos();
+  syncLinksLatestYoutube();
   applyLanguage(currentLang);
+  initMobileNav();
+  initBookingModal();
+  initQrModal();
+  bindPrismHover();
+  initScrollReveal();
   initStarfield();
 })();

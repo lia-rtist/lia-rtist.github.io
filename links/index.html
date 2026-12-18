@@ -30,9 +30,15 @@
   <div class="biolink-shell">
     <div class="biolink-topbar">
       <a href="../" class="biolink-back" data-i18n="linksBackPortfolio">Full Portfolio →</a>
-      <div class="lang-switcher" role="group" aria-label="Language switcher">
-        <button class="lang-btn active" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="es">ES</button>
+      <div class="biolink-top-right">
+        <button id="btn-open-qr" type="button" class="qr-trigger-btn" aria-label="Show QR Code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/></svg>
+          <span data-i18n="qrBtnLabel">QR</span>
+        </button>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+        </div>
       </div>
     </div>
 
@@ -64,7 +70,7 @@
         </div>
 
         <div class="biolink-stack">
-          <a href="../" class="hub-featured">
+          <a href="../" class="hub-featured prism-hover">
             <div>
               <div class="hub-feat-badge" data-i18n="linkFeatBadge">✦ OFFICIAL PORTFOLIO</div>
               <div class="hub-feat-title" data-i18n="link4">Live Showact &amp; Artist Portfolio</div>
@@ -72,7 +78,20 @@
             <span class="hub-arrow">↗</span>
           </a>
 
-          <a data-href="link-covers" href="https://youtube.com/@lia_rtist/videos" target="_blank" rel="noopener" class="hub-tile">
+          <!-- Featured Latest YouTube Cover with Real Thumbnail -->
+          <a id="hub-yt-latest" href="https://youtu.be/Eacumfte8G8?si=2xqeqMay5Bft5Zdg" target="_blank" rel="noopener" class="hub-yt-card prism-hover">
+            <div class="hub-yt-thumb">
+              <img id="hub-yt-thumb-img" src="https://i.ytimg.com/vi/Eacumfte8G8/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'" />
+              <div class="hub-yt-play"><span>▶</span></div>
+            </div>
+            <div>
+              <div class="hub-feat-badge" data-i18n="linkYtBadge">✦ LATEST YOUTUBE COVER</div>
+              <div class="hub-feat-title" style="font-size:14px;" data-i18n="vidKpopTitle">K-Pop Vocal Cover</div>
+            </div>
+            <span class="hub-arrow">↗</span>
+          </a>
+
+          <a data-href="link-covers" href="https://youtube.com/@lia_rtist/videos" target="_blank" rel="noopener" class="hub-tile prism-hover">
             <span class="hub-tile-left">
               <span class="hub-icon" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -118,7 +137,31 @@
     </main>
   </div>
 
+  <!-- ==================== INSTANT QR SHARE MODAL ==================== -->
+  <div id="qr-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="modal-card qr-modal-card">
+      <div class="modal-head" style="margin-bottom:8px;">
+        <div style="text-align:left;">
+          <h3 id="qr-modal-title" class="modal-title" style="font-size:20px;" data-i18n="qrTitle">Scan to Open Official Links</h3>
+          <p class="modal-sub" data-i18n="qrSub">Share instantly at conventions and live shows.</p>
+        </div>
+        <button id="btn-close-qr" type="button" class="modal-close" aria-label="Close">×</button>
+      </div>
+
+      <div class="qr-canvas-frame">
+        <canvas id="qr-canvas" width="440" height="440"></canvas>
+      </div>
+      <div class="qr-url-label">lia-rtist.github.io/links</div>
+
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button id="btn-save-qr" type="button" class="btn btn-primary" style="padding:10px 18px;font-size:13px;" data-i18n="qrSaveBtn">Save QR PNG</button>
+        <button id="btn-close-qr-2" type="button" class="btn btn-ghost" style="padding:10px 18px;font-size:13px;" data-i18n="qrCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script src="../site-config.js"></script>
+  <script src="../js/qr.js"></script>
   <script src="../js/translations.js"></script>
   <script src="../js/app.js"></script>
 </body>

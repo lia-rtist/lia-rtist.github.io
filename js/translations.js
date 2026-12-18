@@ -96,16 +96,51 @@ window.LIA_I18N = {
     bookCopied: "Booking email copied!",
     footerBackLinks: "Open Bio-Link Page ↗",
 
+    // Booking Modal Form
+    formTitle: "Send a Booking Inquiry",
+    formSub: "Fill out the event details below — your message goes straight to hello.liartist@gmail.com.",
+    formNameLbl: "Your Name / Organization",
+    formNamePh: "e.g. Anime Expo Team",
+    formEmailLbl: "Your Email",
+    formEmailPh: "you@event.com",
+    formEventLbl: "Event & City / Country",
+    formEventPh: "e.g. Santiago, Chile or Hamburg, Germany",
+    formDateLbl: "Tentative Date",
+    formDatePh: "e.g. May 2027 or July 18, 2027",
+    formTypeLbl: "Inquiry Type",
+    formTypeShow: "Live Concert / Showact",
+    formTypeMc: "Panel Hosting / Bilingual MC",
+    formTypeCollab: "Vocal Collaboration / Studio",
+    formTypeOther: "Other Event Inquiry",
+    formMsgLbl: "Details / Message",
+    formMsgPh: "Tell me about your event, stage format, or idea...",
+    formSubmit: "Send Message",
+    formSending: "Sending...",
+    formSuccess: "Message sent! Thank you — I'll reply soon from hello.liartist@gmail.com.",
+    formFallback: "Opening your email app with your inquiry pre-filled...",
+    formDirectMail: "Or open in email app directly ↗",
+
+    // Optional Quick Vocal Player & Live Moments
+    audioKicker: "✦ QUICK VOCAL PREVIEW",
+    audioTitle: "Listen in 30 Seconds",
+    liveMomentsKicker: "✦ LIVE STAGE MOMENTS",
+
     // Digital Artist Hub (/links)
     linksTagline: "J-POP, K-POP & ANIME VOCALIST",
     linksBio: "Solo cover artist and live stage performer bringing J-Pop, K-Pop, and Anime tracks to life.",
     linkFeatBadge: "✦ OFFICIAL PORTFOLIO",
+    linkYtBadge: "✦ LATEST YOUTUBE COVER",
     link1: "Listen to My Latest Covers",
     link2: "Live Stage Performances",
     link3: "K-Pop Concert Fancams & Photography",
     link4: "Live Showact & Artist Portfolio",
     link5: "Booking & Collaboration Inquiries",
-    linksBackPortfolio: "Full Portfolio →"
+    linksBackPortfolio: "Full Portfolio →",
+    qrBtnLabel: "QR",
+    qrTitle: "Scan to Open Official Links",
+    qrSub: "Share instantly at conventions and live shows.",
+    qrSaveBtn: "Save QR PNG",
+    qrCloseBtn: "Close"
   },
 
   es: {
@@ -201,15 +236,50 @@ window.LIA_I18N = {
     bookCopied: "¡Correo copiado al portapapeles!",
     footerBackLinks: "Abrir página de enlaces ↗",
 
+    // Booking Modal Form
+    formTitle: "Enviar consulta de booking",
+    formSub: "Completa los datos de tu evento — tu mensaje llega directo a hello.liartist@gmail.com.",
+    formNameLbl: "Tu nombre / Organización",
+    formNamePh: "Ej. Producción Evento Anime",
+    formEmailLbl: "Tu correo electrónico",
+    formEmailPh: "tu@evento.com",
+    formEventLbl: "Evento y Ciudad / País",
+    formEventPh: "Ej. Santiago, Chile o Hamburgo, Alemania",
+    formDateLbl: "Fecha tentativa",
+    formDatePh: "Ej. mayo 2027 o 18 de julio 2027",
+    formTypeLbl: "Tipo de consulta",
+    formTypeShow: "Show en vivo / Showact",
+    formTypeMc: "Panel / Conducción bilingüe (MC)",
+    formTypeCollab: "Colaboración vocal / Estudio",
+    formTypeOther: "Otra consulta de evento",
+    formMsgLbl: "Detalles / Mensaje",
+    formMsgPh: "Cuéntame sobre el evento, escenario o propuesta...",
+    formSubmit: "Enviar mensaje",
+    formSending: "Enviando...",
+    formSuccess: "¡Mensaje enviado! Gracias — te responderé pronto desde hello.liartist@gmail.com.",
+    formFallback: "Abriendo tu correo con el mensaje prellenado...",
+    formDirectMail: "O abrir directamente en tu app de correo ↗",
+
+    // Optional Quick Vocal Player & Live Moments
+    audioKicker: "✦ MUESTRA VOCAL RÁPIDA",
+    audioTitle: "Escucha en 30 segundos",
+    liveMomentsKicker: "✦ MOMENTOS EN ESCENARIO",
+
     // Digital Artist Hub (/links)
     linksTagline: "VOCALISTA DE J-POP, K-POP Y ANIME",
     linksBio: "Artista solista de covers e intérprete en vivo dando vida a canciones de J-Pop, K-Pop y Anime.",
     linkFeatBadge: "✦ PORTAFOLIO OFICIAL",
+    linkYtBadge: "✦ ÚLTIMO COVER EN YOUTUBE",
     link1: "Escucha mis últimos covers",
     link2: "Presentaciones en vivo",
     link3: "Fancams y fotografía de conciertos K-Pop",
     link4: "Portafolio Artístico y Showact",
     link5: "Consultas de Booking y Colaboraciones",
-    linksBackPortfolio: "Ver Portafolio →"
+    linksBackPortfolio: "Ver Portafolio →",
+    qrBtnLabel: "QR",
+    qrTitle: "Escanea para abrir mis enlaces",
+    qrSub: "Comparte al instante en convenciones y shows en vivo.",
+    qrSaveBtn: "Guardar QR PNG",
+    qrCloseBtn: "Cerrar"
   }
 };

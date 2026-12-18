@@ -44,11 +44,24 @@
         <a href="links/" class="nav-pill"><span data-i18n="navLinks">Links</span> ↗</a>
       </nav>
 
-      <div class="lang-switcher" role="group" aria-label="Language switcher">
-        <button class="lang-btn active" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="es">ES</button>
+      <div class="nav-controls">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+        </div>
+        <button id="nav-menu-btn" type="button" class="nav-menu-btn" aria-label="Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </header>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation" hidden>
+      <a href="#about" data-i18n="navAbout">Profile</a>
+      <a href="#experience" data-i18n="navExperience">Stage Archive</a>
+      <a href="#media" data-i18n="navMedia">Repertoire</a>
+      <a href="#booking" data-i18n="navBooking">Booking</a>
+      <a href="links/" class="drawer-pill"><span data-i18n="navLinks">Links</span> ↗</a>
+    </nav>
   </div>
 
   <main id="top">
@@ -121,7 +134,7 @@
       <div class="container">
         <div class="bento-profile">
           <div class="bento-left-stack">
-            <div class="glass-card">
+            <div class="glass-card prism-hover" data-reveal>
               <div class="kicker" data-i18n="aboutEyebrow">ARTIST PROFILE</div>
               <h2 class="section-heading">
                 <span data-i18n="aboutTitle">About Lía</span>
@@ -137,16 +150,16 @@
               </div>
             </div>
 
-            <div class="metrics-bento">
-              <div class="metric-tile">
+            <div class="metrics-bento" data-reveal>
+              <div class="metric-tile prism-hover">
                 <div class="metric-val" data-i18n="stat1Num">10+</div>
                 <div class="metric-lbl" data-i18n="stat1Lbl">Years Vocal Production</div>
               </div>
-              <div class="metric-tile">
+              <div class="metric-tile prism-hover">
                 <div class="metric-val" data-i18n="stat2Num">9</div>
                 <div class="metric-lbl" data-i18n="stat2Lbl">Years Idol Direction</div>
               </div>
-              <div class="metric-tile">
+              <div class="metric-tile prism-hover">
                 <div class="metric-val" data-i18n="stat3Num">EN · ES · JP</div>
                 <div class="metric-lbl" data-i18n="stat3Lbl">Live Stage Languages (+DE)</div>
               </div>
@@ -183,7 +196,7 @@
           </div>
 
           <div class="chapters-stack">
-            <article class="chapter-card">
+            <article class="chapter-card prism-hover" data-reveal>
               <div class="chapter-head">
                 <span class="chapter-num">CHAPTER 01</span>
                 <span class="chapter-date" data-i18n="exp1Date">2017 – 2026</span>
@@ -193,7 +206,7 @@
               <p class="chapter-desc" data-i18n="exp1Desc"></p>
             </article>
 
-            <article class="chapter-card">
+            <article class="chapter-card prism-hover" data-reveal>
               <div class="chapter-head">
                 <span class="chapter-num">CHAPTER 02</span>
                 <span class="chapter-date" data-i18n="exp2Date">2015 – Present</span>
@@ -203,7 +216,7 @@
               <p class="chapter-desc" data-i18n="exp2Desc"></p>
             </article>
 
-            <article class="chapter-card">
+            <article class="chapter-card prism-hover" data-reveal>
               <div class="chapter-head">
                 <span class="chapter-num">CHAPTER 03</span>
                 <span class="chapter-date" data-i18n="exp3Date">2019 – Present</span>
@@ -213,6 +226,12 @@
               <p class="chapter-desc" data-i18n="exp3Desc"></p>
             </article>
           </div>
+        </div>
+
+        <!-- Optional Live Stage Moments Strip (auto-appears when liveGallery has photos in site-config.js) -->
+        <div id="live-gallery-wrap" class="live-gallery-strip" hidden data-reveal>
+          <div class="kicker" data-i18n="liveMomentsKicker">✦ LIVE STAGE MOMENTS</div>
+          <div id="live-gallery-grid" class="live-gallery-grid"></div>
         </div>
       </div>
     </section>
@@ -253,9 +272,17 @@
           <div id="video-pair" class="video-stack"></div>
         </div>
 
-        <div class="vocal-banner">
+        <div class="vocal-banner prism-hover" data-reveal>
           <h3 data-i18n="mediaStyleTitle">Vocal Style &amp; Stage Dynamics</h3>
           <p data-i18n="mediaStyleDesc"></p>
+        </div>
+
+        <!-- Optional Built-In 30s Vocal Player (auto-appears when audioSamples has MP3 clips in site-config.js) -->
+        <div id="vocal-player-wrap" class="vocal-player-box" hidden data-reveal>
+          <div class="kicker" style="margin-bottom:6px;" data-i18n="audioKicker">✦ QUICK VOCAL PREVIEW</div>
+          <h3 class="section-heading" style="font-size:22px;margin-bottom:4px;" data-i18n="audioTitle">Listen in 30 Seconds</h3>
+          <div id="vocal-player-list" class="vocal-player-list"></div>
+          <audio id="vocal-audio-el" preload="none"></audio>
         </div>
       </div>
     </section>
@@ -315,7 +342,7 @@
             </div>
 
             <div class="booking-actions">
-              <a data-href="link-mailto" href="mailto:hello.liartist@gmail.com" class="btn btn-primary" data-i18n="bookEmailCta">Send Booking Inquiry</a>
+              <button id="btn-open-booking" type="button" class="btn btn-primary" data-i18n="bookEmailCta">Send Booking Inquiry</button>
               <button id="btn-copy-email" type="button" class="btn btn-ghost" data-i18n="bookCopyCta">Copy Booking Email</button>
             </div>
             <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
@@ -349,6 +376,63 @@
       <a href="links/" style="color:var(--pearl-aqua);font-weight:700;" data-i18n="footerBackLinks">Open Bio-Link Page ↗</a>
     </div>
   </footer>
+
+  <!-- ==================== BOOKING INQUIRY MODAL ==================== -->
+  <div id="booking-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="booking-modal-title" class="modal-title" data-i18n="formTitle">Send a Booking Inquiry</h3>
+          <p class="modal-sub" data-i18n="formSub">Fill out the event details below — your message goes straight to hello.liartist@gmail.com.</p>
+        </div>
+        <button id="btn-close-booking" type="button" class="modal-close" aria-label="Close">×</button>
+      </div>
+
+      <form id="booking-form" class="booking-form">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="bf-name" data-i18n="formNameLbl">Your Name / Organization</label>
+            <input id="bf-name" name="name" type="text" required data-i18n-ph="formNamePh" placeholder="e.g. Anime Expo Team" />
+          </div>
+          <div class="form-field">
+            <label for="bf-email" data-i18n="formEmailLbl">Your Email</label>
+            <input id="bf-email" name="email" type="email" required data-i18n-ph="formEmailPh" placeholder="you@event.com" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="bf-event" data-i18n="formEventLbl">Event &amp; City / Country</label>
+            <input id="bf-event" name="event_location" type="text" required data-i18n-ph="formEventPh" placeholder="e.g. Santiago, Chile or Hamburg, Germany" />
+          </div>
+          <div class="form-field">
+            <label for="bf-date" data-i18n="formDateLbl">Tentative Date</label>
+            <input id="bf-date" name="tentative_date" type="text" data-i18n-ph="formDatePh" placeholder="e.g. May 2027 or July 18, 2027" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="bf-type" data-i18n="formTypeLbl">Inquiry Type</label>
+          <select id="bf-type" name="inquiry_type">
+            <option value="Live Concert / Showact" data-i18n="formTypeShow">Live Concert / Showact</option>
+            <option value="Panel Hosting / Bilingual MC" data-i18n="formTypeMc">Panel Hosting / Bilingual MC</option>
+            <option value="Vocal Collaboration / Studio" data-i18n="formTypeCollab">Vocal Collaboration / Studio</option>
+            <option value="Other Event Inquiry" data-i18n="formTypeOther">Other Event Inquiry</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="bf-msg" data-i18n="formMsgLbl">Details / Message</label>
+          <textarea id="bf-msg" name="message" required data-i18n-ph="formMsgPh" placeholder="Tell me about your event, stage format, or idea..."></textarea>
+        </div>
+
+        <button id="bf-submit" type="submit" class="btn btn-primary" style="width:100%;" data-i18n="formSubmit">Send Message</button>
+        <div id="bf-status" class="form-status" role="status" aria-live="polite"></div>
+        <a data-href="link-mailto" href="mailto:hello.liartist@gmail.com" class="form-direct-link" data-i18n="formDirectMail">Or open in email app directly ↗</a>
+      </form>
+    </div>
+  </div>
 
   <script src="site-config.js"></script>
   <script src="js/translations.js"></script>

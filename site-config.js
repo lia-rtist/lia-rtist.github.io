@@ -7,6 +7,10 @@ window.LIA_CONFIG = {
   artistName: "Lía",
   handle: "@lia_rtist",
   bookingEmail: "hello.liartist@gmail.com",
+  // Direct AJAX form delivery to hello.liartist@gmail.com (first submission sends a 1-time activation email)
+  // You can also swap this for a Formspree URL anytime.
+  bookingFormEndpoint: "https://formsubmit.co/ajax/hello.liartist@gmail.com",
+  siteLinksUrl: "https://lia-rtist.github.io/links/",
 
   /**
    * Temporary Tour / Guest Window Announcement
@@ -84,14 +88,28 @@ window.LIA_CONFIG = {
     {
       type: "reel",
       url: "https://www.instagram.com/reel/C-3qL36vOR3/",
+      thumbnail: "", // Optional: drop a still frame into assets/photos/ (e.g. "assets/photos/reel-acoustic.jpg")
       titleKey: "vidAcousticTitle",
       tagKey: "vidAcousticTag"
     },
     {
       type: "reel",
       url: "https://www.instagram.com/reel/DFnXgQ3xdZ9/",
+      thumbnail: "", // Optional: drop a still frame into assets/photos/ (e.g. "assets/photos/reel-citypop.jpg")
       titleKey: "vidCitypopTitle",
       tagKey: "vidCitypopTag"
     }
-  ]
+  ],
+
+  /**
+   * Optional Quick Vocal Audio Clips (drop 20–30s MP3 files into assets/audio/ to activate the built-in player!)
+   * Example entry: { titleEn: "Anisong Vocal Sample", titleEs: "Muestra Vocal Anisong", tag: "LIVE VOCAL", src: "assets/audio/anisong.mp3" }
+   */
+  audioSamples: [],
+
+  /**
+   * Optional Live Stage Photo Strip (drop live performance photos into assets/photos/ to show them in Stage Archive!)
+   * Example entry: { src: "assets/photos/live-1.jpg", captionEn: "Live Convention Stage", captionEs: "Escenario en Vivo" }
+   */
+  liveGallery: []
 };
