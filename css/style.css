@@ -855,7 +855,7 @@ button { font-family: inherit; }
   box-shadow: var(--shadow-deep);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
 .cue-header {
@@ -863,7 +863,7 @@ button { font-family: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 12px;
+  padding-bottom: 14px;
   margin-bottom: 0;
   border-bottom: 1px solid var(--line-subtle);
 }
@@ -879,8 +879,8 @@ button { font-family: inherit; }
 .setlist-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 0;
+  gap: 8px;
+  margin: 0 0 2px;
 }
 
 .setlist-tab {
@@ -902,7 +902,7 @@ button { font-family: inherit; }
 }
 
 .setlist-content {
-  padding: 18px 20px;
+  padding: 20px 22px;
   border-radius: 16px;
   background: rgba(5, 14, 29, 0.72);
   border: 1px solid rgba(125, 211, 252, 0.2);
@@ -910,8 +910,9 @@ button { font-family: inherit; }
 }
 
 .setlist-content p {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-size: 14.5px;
+  line-height: 1.62;
   color: #EAF7FF;
   text-align: justify;
   text-wrap: pretty;
@@ -926,11 +927,12 @@ button { font-family: inherit; }
 }
 
 .tech-bar {
-  padding: 15px 18px;
+  padding: 16px 20px;
   border-radius: 14px;
   background: rgba(121, 229, 203, 0.07);
   border: 1px solid rgba(121, 229, 203, 0.22);
   font-size: 13px;
+  line-height: 1.58;
   color: var(--text-soft);
   text-align: justify;
   text-wrap: pretty;
@@ -940,7 +942,7 @@ button { font-family: inherit; }
 .tech-bar strong {
   color: var(--ice);
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 6px;
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
