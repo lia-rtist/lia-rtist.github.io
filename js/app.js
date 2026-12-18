@@ -29,6 +29,61 @@
     el.appendChild(wrap);
   }
 
+  // 1b. Modular Temporary Tour Engine (auto-hides on/after site-config.js activeTour.autoHideAfter)
+  function isTourActive() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tour") === "off") return false;
+    if (params.get("tour") === "on") return true;
+    const tour = cfg.activeTour;
+    if (!tour || !tour.enabled) return false;
+    if (tour.autoHideAfter) {
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      if (todayIso >= tour.autoHideAfter) return false;
+    }
+    return true;
+  }
+
+  function applyTourState(lang) {
+    const active = isTourActive();
+    const tour = cfg.activeTour || {};
+    const tStrings = (tour[lang] || tour.en || {});
+    const baseStrings = dict[lang] || dict.en || {};
+
+    document.querySelectorAll("[data-tour-only]").forEach(el => {
+      el.hidden = !active;
+    });
+    document.querySelectorAll("[data-evergreen-only]").forEach(el => {
+      el.hidden = active;
+    });
+
+    // Populate tour-specific fields when active
+    if (active) {
+      document.querySelectorAll("[data-tour-field]").forEach(el => {
+        const key = el.getAttribute("data-tour-field");
+        if (key === "baseTag" && tour.baseTag) {
+          setNoBreakText(el, tour.baseTag);
+        } else if (tStrings[key] !== undefined) {
+          setNoBreakText(el, tStrings[key]);
+        }
+      });
+    }
+
+    // Dynamic Hero elements that gracefully revert to evergreen copy once tour expires
+    const heroChip = document.getElementById("hero-status-chip");
+    if (heroChip) {
+      setNoBreakText(heroChip, active && tStrings.chip ? tStrings.chip : (baseStrings.heroEvergreenChip || ""));
+    }
+    const passKicker = document.getElementById("hero-pass-kicker");
+    if (passKicker) {
+      setNoBreakText(passKicker, active && tStrings.passKicker ? tStrings.passKicker : (baseStrings.heroEvergreenPassLabel || ""));
+    }
+    const passRoute = document.getElementById("hero-pass-route");
+    if (passRoute) {
+      setNoBreakText(passRoute, active && tStrings.passRoute ? tStrings.passRoute : (baseStrings.heroEvergreenRoute || ""));
+    }
+  }
+
   // 1. Bilingual Language Engine (?lang=en|es + localStorage)
   function detectLang() {
     const param = new URLSearchParams(window.location.search).get("lang");
@@ -58,6 +113,8 @@
       btn.classList.toggle("active", btn.dataset.lang === lang);
     });
 
+    // Apply temporary tour state (auto-hides on/after activeTour.autoHideAfter)
+    applyTourState(lang);
     // Update active setlist panel text
     renderActiveSetlist();
     // Update video cards if present

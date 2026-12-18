@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lía (@lia_rtist) — Anisong, J-Pop &amp; K-Pop Live Vocalist</title>
-  <meta name="description" content="Official artist portfolio and booking page for Lía (@lia_rtist) — Anisong, J-Pop &amp; K-Pop vocalist available for European conventions (July 2027)." />
+  <meta name="description" content="Official artist portfolio and booking page for Lía (@lia_rtist) — Anisong, J-Pop &amp; K-Pop live vocalist available for international conventions and events." />
 
   <!-- Open Graph / Social Link Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lia-rtist.github.io/" />
   <meta property="og:title" content="Lía (@lia_rtist) — Anisong, J-Pop &amp; K-Pop Vocalist" />
-  <meta property="og:description" content="Live concert stages, vocal covers, bilingual MC hosting &amp; July 2027 European convention bookings." />
+  <meta property="og:description" content="Live concert stages, vocal covers, bilingual MC hosting &amp; international convention bookings." />
   <meta property="og:image" content="https://lia-rtist.github.io/assets/brand/og-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#040B16" />
@@ -40,7 +40,7 @@
         <a href="#about" data-i18n="navAbout">Profile</a>
         <a href="#experience" data-i18n="navExperience">Stage Archive</a>
         <a href="#media" data-i18n="navMedia">Repertoire</a>
-        <a href="#booking" data-i18n="navBooking">Tour 2027</a>
+        <a href="#booking" data-i18n="navBooking">Booking</a>
         <a href="links/" class="nav-pill"><span data-i18n="navLinks">Links</span> ↗</a>
       </nav>
 
@@ -57,7 +57,7 @@
       <div class="container hero-grid">
         <div>
           <div class="hero-top-meta">
-            <span class="live-chip"><span class="live-dot"></span><span data-i18n="heroTourChip">Europe Tour · July 2027</span></span>
+            <span class="live-chip"><span class="live-dot"></span><span id="hero-status-chip">Available for Live Bookings</span></span>
             <span class="handle-chip">@lia_rtist</span>
           </div>
 
@@ -69,7 +69,7 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#booking" class="btn btn-primary" data-i18n="heroCtaPrimary">Request a July 2027 Date</a>
+            <a href="#booking" class="btn btn-primary" data-i18n="heroCtaPrimary">Book a Live Show</a>
             <a href="links/" class="btn btn-ghost"><span data-i18n="heroCtaSecondary">Bio &amp; Social Links</span> ↗</a>
           </div>
 
@@ -89,8 +89,8 @@
           <div class="prism-corner" aria-hidden="true">✦</div>
 
           <div class="floating-pass">
-            <div class="pass-kicker" data-i18n="heroPassLabel">NOW BOOKING · SHOWACT</div>
-            <div class="pass-route" data-i18n="heroBase">Santiago, Chile → Lüneburg, Germany · July 2027</div>
+            <div class="pass-kicker" id="hero-pass-kicker">LIVE SHOWACT · WORLDWIDE</div>
+            <div class="pass-route" id="hero-pass-route">Santiago, Chile · International Bookings</div>
           </div>
         </div>
       </div>
@@ -104,14 +104,14 @@
         <span class="marquee-item"><span class="star">✦</span> K-POP</span>
         <span class="marquee-item"><span class="star">✦</span> LIVE VOCALS</span>
         <span class="marquee-item"><span class="star">✦</span> BILINGUAL MC</span>
-        <span class="marquee-item"><span class="star">✦</span> SANTIAGO → LÜNEBURG 2027</span>
+        <span class="marquee-item"><span class="star">✦</span> SANTIAGO, CHILE</span>
         <span class="marquee-item"><span class="star">✦</span> @LIA_RTIST</span>
         <span class="marquee-item"><span class="star">✦</span> ANISONG</span>
         <span class="marquee-item"><span class="star">✦</span> J-POP</span>
         <span class="marquee-item"><span class="star">✦</span> K-POP</span>
         <span class="marquee-item"><span class="star">✦</span> LIVE VOCALS</span>
         <span class="marquee-item"><span class="star">✦</span> BILINGUAL MC</span>
-        <span class="marquee-item"><span class="star">✦</span> SANTIAGO → LÜNEBURG 2027</span>
+        <span class="marquee-item"><span class="star">✦</span> SANTIAGO, CHILE</span>
         <span class="marquee-item"><span class="star">✦</span> @LIA_RTIST</span>
       </div>
     </div>
@@ -174,8 +174,8 @@
 
             <div class="poster-frame">
               <div class="poster-overlay-top">
-                <span>33.4°S → 53.2°N</span>
-                <span>ARCHIVE 2012–2027</span>
+                <span>SANTIAGO, CHILE</span>
+                <span>ARCHIVE 2012–PRESENT</span>
               </div>
               <img class="real-photo" data-photo-key="stage" alt="Lía candid diagonal stage-light portrait" />
               <div class="arch-scrim"></div>
@@ -260,36 +260,62 @@
       </div>
     </section>
 
-    <!-- ==================== VIP TOUR PASS BOOKING ==================== -->
+    <!-- ==================== EVERGREEN BOOKING + AUTO-EXPIRING TOUR PASS ==================== -->
     <section id="booking" class="section-block" style="padding-top: 24px;">
       <div class="container">
         <div class="vip-pass-card">
           <div class="vip-pass-header">
-            <span data-i18n="bookEyebrow">✦ EUROPEAN SHOWACT TOUR · JULY 2027</span>
-            <span>BASE: LÜNEBURG, DE</span>
+            <span data-i18n="bookEyebrow">✦ BOOKING &amp; INQUIRIES</span>
+            <span data-i18n="bookOriginTag">SANTIAGO, CL · WORLDWIDE</span>
           </div>
 
           <div class="vip-pass-body">
-            <h2 class="section-heading" style="margin-bottom:12px;" data-i18n="bookTitle">Booking &amp; Conditions: July 2027</h2>
+            <h2 class="section-heading" style="margin-bottom:12px;" data-i18n="bookTitle">Book Lía for Your Event</h2>
             <p class="hero-lead" style="margin:0 auto;" data-i18n="bookSub"></p>
 
-            <div class="conditions-grid">
+            <!-- Temporary Tour Spotlight (auto-hides on activeTour.autoHideAfter in site-config.js) -->
+            <div class="tour-spotlight" data-tour-only>
+              <div class="tour-spotlight-head">
+                <span class="tour-spotlight-eyebrow" data-tour-field="spotlightEyebrow">✦ SPECIAL TOUR WINDOW · JULY 2027</span>
+                <span class="tour-base-pill" data-tour-field="baseTag">BASE: LÜNEBURG, DE</span>
+              </div>
+              <h3 class="tour-spotlight-title" data-tour-field="spotlightTitle">European Convention Availability</h3>
+              <p class="tour-spotlight-sub" data-tour-field="spotlightSub"></p>
+
+              <div class="conditions-grid" style="margin: 22px 0 0;">
+                <div class="cond-item">
+                  <h4 data-tour-field="cond1Title">Tour Base (July 2027)</h4>
+                  <p data-tour-field="cond1Desc"></p>
+                </div>
+                <div class="cond-item">
+                  <h4 data-tour-field="cond2Title">Event Requirements</h4>
+                  <p data-tour-field="cond2Desc"></p>
+                </div>
+                <div class="cond-item">
+                  <h4 data-tour-field="cond3Title">Accommodation</h4>
+                  <p data-tour-field="cond3Desc"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Evergreen Services Grid (shown automatically once temporary tour expires or is toggled off) -->
+            <div class="conditions-grid" data-evergreen-only hidden>
               <div class="cond-item">
-                <h4 data-i18n="cond1Title">Tour Base (July 2027)</h4>
-                <p data-i18n="cond1Desc"></p>
+                <h4 data-i18n="svc1Title">Mainstage Concerts</h4>
+                <p data-i18n="svc1Desc"></p>
               </div>
               <div class="cond-item">
-                <h4 data-i18n="cond2Title">Event Requirements</h4>
-                <p data-i18n="cond2Desc"></p>
+                <h4 data-i18n="svc2Title">Panels &amp; Bilingual MC</h4>
+                <p data-i18n="svc2Desc"></p>
               </div>
               <div class="cond-item">
-                <h4 data-i18n="cond3Title">Accommodation</h4>
-                <p data-i18n="cond3Desc"></p>
+                <h4 data-i18n="svc3Title">Vocal Collaborations</h4>
+                <p data-i18n="svc3Desc"></p>
               </div>
             </div>
 
             <div class="booking-actions">
-              <a data-href="link-mailto" href="mailto:hello.liartist@gmail.com" class="btn btn-primary" data-i18n="bookEmailCta">Request a July 2027 Date</a>
+              <a data-href="link-mailto" href="mailto:hello.liartist@gmail.com" class="btn btn-primary" data-i18n="bookEmailCta">Send Booking Inquiry</a>
               <button id="btn-copy-email" type="button" class="btn btn-ghost" data-i18n="bookCopyCta">Copy Booking Email</button>
             </div>
             <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
